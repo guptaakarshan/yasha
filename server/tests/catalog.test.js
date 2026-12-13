@@ -1,0 +1,52 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import request from 'supertest';
+import mongoose from 'mongoose';
+import app from '../src/app.js';
+import { connectDB } from '../src/config/db.js';
+import Product from '../src/models/Product.js';
+import Variant from '../src/models/Variant.js';
+import User from '../src/models/User.js';
+import { signAccessToken } from '../src/utils/tokenUtils.js';
+import { migrateCatalog } from '../src/services/catalogMigration.js';
+
+test('catalog lifecycle, protected SKU inventory, publication and safe migration', async () => {
+ await connectDB();
+ try {
+  await Variant.init(); await Product.init();
+  const admin = await User.create({ name: 'Catalog Admin', email: 'catalog@example.com', role: 'admin', isActive: true });
+  const token = signAccessToken(admin);
+  const call = (method,path,body) => request(app)[method](path).set('Authorization', `Bearer ${token}`).send(body);
+  assert.equal((await request(app).post('/api/products').send({})).status,401);
+  const created = await call('post','/api/products',{ slug: 'catalog-test', name: 'Test flour', category: 'Flours', shortDescription: 'Test flour description', image: '/images/test.jpg' });
+  assert.equal(created.status,201); const id = created.body.data.id;
+  assert.equal((await request(app).get(`/api/products/${id}`)).status,404);
+  const body = { sku: 'QA-FLOUR-100', name: '100g', packageSize: 100, unit: 'g', sellingPricePaise: 24000, mrpPaise: 28000, weightGrams: 100, available: true };
+  const variant = await call('post',`/api/products/${id}/variants`,body);
+  assert.equal(variant.status,201); const vid = variant.body.data.variantId;
+  assert.equal((await call('post',`/api/products/${id}/variants`,body)).status,409);
+  assert.equal((await call('post',`/api/products/${id}/variants`,{...body, sku: 'OTHER', sellingPricePaise: 1.5})).status,400);
+  assert.equal((await call('post',`/api/products/${id}/variants/${vid}/inventory`,{delta:5,reason:'Physical count'})).status,200);
+  const races = await Promise.all(Array.from({length:8},()=>call('post',`/api/products/${id}/variants/${vid}/inventory`,{delta:-1,reason:'Correction'})));
+  assert.equal(races.filter(r=>r.status===200).length,5);
+  const stock = await Variant.findOne({variantId:vid}); assert.equal(stock.onHand,0); assert.equal(stock.adjustments.length,6);
+  assert.equal((await call('put',`/api/products/${id}`,{status:'published'})).status,200);
+  const details = await request(app).get(`/api/products/${id}`); assert.equal(details.status,200);
+  assert.equal(details.body.data.variants[0].sellingPricePaise,24000); assert.equal(details.body.data.variants[0].inStock,false);
+  const customer = await User.create({ name: 'Catalog Customer', email: 'catalog-customer@example.com', role: 'customer', isActive: true });
+  assert.equal((await request(app).post(`/api/products/${id}/variants/${vid}/inventory`).set('Authorization', `Bearer ${signAccessToken(customer)}`).send({delta:10,reason:'Not allowed'})).status,403);
+  assert.equal((await call('patch',`/api/products/${id}/variants/${vid}`,{mrpPaise:100})).status,400);
+  assert.equal((await call('patch',`/api/products/${id}/variants/${vid}`,{onHand:100})).status,400);
+  assert.equal((await request(app).get('/api/products?limit=0')).status,400);
+  assert.equal((await request(app).get('/api/products?sort=price-asc')).status,200);
+  assert.equal((await request(app).get('/api/products?search=flour&category=Flours&availability=in-stock&sort=price-asc&page=1&limit=12')).body.total,0);
+  assert.equal((await request(app).get('/api/products?search=flour&category=Flours&availability=out-of-stock&sort=price-asc&page=1&limit=12')).body.total,1);
+  assert.equal((await call('delete',`/api/products/${id}`)).status,200);
+  assert.equal((await request(app).get(`/api/products/${id}`)).status,404);
+  await Product.collection.insertOne({id:'legacy-flour',name:'Legacy flour',category:'Flours',size:'100g',price:24,desc:'Existing description',image:'/image.jpg',stockQuantity:100});
+  await migrateCatalog(); assert.equal(await Variant.countDocuments({sku:/YN-/}),0);
+  await migrateCatalog({apply:true}); await migrateCatalog({apply:true});
+  const migrated = await Product.findOne({id:'legacy-flour'}); assert.equal(migrated.status,'draft');
+  const migratedVariants = await Variant.find({product:migrated._id}); assert.equal(migratedVariants.length,1); assert.equal(migratedVariants[0].sellingPricePaise,2400); assert.equal(migratedVariants[0].onHand,0);
+ } finally { await mongoose.connection.dropDatabase(); await mongoose.disconnect(); }
+});

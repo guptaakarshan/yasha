@@ -1,3 +1,4 @@
+import { apiFetch, readJson } from './client';
 /**
  * API Client Service for Yasha Storefront
  * Connects React Frontend to Express + MongoDB backend
@@ -18,9 +19,8 @@ export async function fetchProducts({ category, search, sort, filter, limit = 50
     if (limit) params.append('limit', limit);
     if (page) params.append('page', page);
 
-    const res = await fetch(`${API_BASE}/products?${params.toString()}`);
-    if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-    const data = await res.json();
+    const res = await apiFetch(`${API_BASE}/products?${params.toString()}`);
+    const data = await readJson(res);
     return data.data;
   } catch (err) {
     console.warn('⚠️ MongoDB API unreachable, falling back to local dataset:', err.message);
@@ -33,9 +33,8 @@ export async function fetchProducts({ category, search, sort, filter, limit = 50
  */
 export async function fetchProductById(id) {
   try {
-    const res = await fetch(`${API_BASE}/products/${id}`);
-    if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-    const data = await res.json();
+    const res = await apiFetch(`${API_BASE}/products/${id}`);
+    const data = await readJson(res);
     return data.data;
   } catch (err) {
     console.warn(`⚠️ Failed to fetch product ${id} from MongoDB:`, err.message);
@@ -48,9 +47,8 @@ export async function fetchProductById(id) {
  */
 export async function fetchSimilarProducts(id) {
   try {
-    const res = await fetch(`${API_BASE}/products/${id}/similar`);
-    if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-    const data = await res.json();
+    const res = await apiFetch(`${API_BASE}/products/${id}/similar`);
+    const data = await readJson(res);
     return data.data;
   } catch (err) {
     console.warn('⚠️ Failed to fetch similar products from MongoDB:', err.message);
@@ -63,9 +61,8 @@ export async function fetchSimilarProducts(id) {
  */
 export async function fetchCategoryStats() {
   try {
-    const res = await fetch(`${API_BASE}/products/stats/categories`);
-    if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-    const data = await res.json();
+    const res = await apiFetch(`${API_BASE}/products/stats/categories`);
+    const data = await readJson(res);
     return data.data;
   } catch (err) {
     console.warn('⚠️ Failed to fetch category stats from MongoDB:', err.message);
@@ -78,12 +75,12 @@ export async function fetchCategoryStats() {
  */
 export async function subscribeNewsletter(email, source = 'storefront') {
   try {
-    const res = await fetch(`${API_BASE}/subscribers`, {
+    const res = await apiFetch(`${API_BASE}/subscribers`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, source }),
     });
-    const data = await res.json();
+    const data = await readJson(res);
     return data;
   } catch (err) {
     console.warn('⚠️ Newsletter subscription failed:', err.message);
@@ -96,12 +93,12 @@ export async function subscribeNewsletter(email, source = 'storefront') {
  */
 export async function createOrder(orderData) {
   try {
-    const res = await fetch(`${API_BASE}/orders`, {
+    const res = await apiFetch(`${API_BASE}/orders`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(orderData),
     });
-    const data = await res.json();
+    const data = await readJson(res);
     return data;
   } catch (err) {
     console.warn('⚠️ Order creation failed:', err.message);
@@ -114,11 +111,10 @@ export async function createOrder(orderData) {
  */
 export async function getWishlist(userIdentifier) {
   try {
-    const res = await fetch(`${API_BASE}/wishlist/${userIdentifier}`);
-    if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-    const data = await res.json();
+    const res = await apiFetch(`${API_BASE}/wishlist/${userIdentifier}`);
+    const data = await readJson(res);
     return data.productIds;
-  } catch (err) {
+  } catch {
     return null;
   }
 }
@@ -128,14 +124,14 @@ export async function getWishlist(userIdentifier) {
  */
 export async function toggleWishlistApi(userIdentifier, productId) {
   try {
-    const res = await fetch(`${API_BASE}/wishlist/${userIdentifier}/toggle`, {
+    const res = await apiFetch(`${API_BASE}/wishlist/${userIdentifier}/toggle`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ productId }),
     });
-    const data = await res.json();
+    const data = await readJson(res);
     return data;
-  } catch (err) {
+  } catch {
     return null;
   }
 }

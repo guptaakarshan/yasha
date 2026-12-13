@@ -1,96 +1,86 @@
-import { useEffect, useState, useMemo } from 'react';
-import AllProductsPage, { ALL_PRODUCTS } from './components/AllProductsPage';
+import OrderConfirmationPage from './components/OrderConfirmationPage';
+import CheckoutPage from './components/CheckoutPage';
+import { useShopping } from './context/useShopping';
+import CartPage from './components/CartPage';
+import { apiFetch, readJson } from './services/client';
+import { useEffect, useState } from 'react';
+import AllProductsPage from './components/CatalogPage';
+import { navigate, useRoute } from './services/router';
 import WishlistPage from './components/WishlistPage';
 import ProductDetailPage from './components/ProductDetailPage';
 import AccountAuthModal from './components/AccountAuthModal';
 import { useAuth } from './context/AuthContext';
 import { subscribeNewsletter } from './services/api';
 
-const PRODUCTS = [
-  {
-    id: 'garam-masala',
-    name: 'Homemade Garam Masala — 100g',
-    category: 'Spices',
-    price: 240,
-    rating: '5.0',
-    reviews: 148,
-    badge: 'Spices • Bestseller',
-    badgeColor: 'bg-blush-peach',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuD4UvDZT78mlUU0Sol96B2aeT6210gJfT3Aet6g70cDVkr8KVMyZXfs81lh6Mb2SRQE1YGmU__tW-EH07VVH6Ja4StpDAEhehhHTE6gtGJej1rbOMdkvR8H7xYkjy9JKMtkH0S_0oz9go94Lg-O6dDUmfLFGLEecEnZ08UTCPvm90nIqXl65FCDqEeY281WbMLx_nOXU_nWJMMSeKBQGDAagt77oyKusYZSqW8ZyLXmt-lKymyFjJBB',
-    desc: 'Slow roasted whole spices stone ground with zero preservatives or artificial dyes.',
-  },
-  {
-    id: 'foxtail-millet',
-    name: 'Native Foxtail Millet — 500g',
-    category: 'Millets',
-    price: 195,
-    rating: '4.9',
-    reviews: 112,
-    badge: 'Millets • Native',
-    badgeColor: 'bg-butter-yellow',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBTf2irEok9-hCXx8rV_gO7ez-NSVcSBOexoJd3mnlJUGrghfe4EFJMDSHYUbOyC4qQdZYGgjyNT1fHlaBCXcC7t6B6kmOWMuFPlKMilaOrWiaFk2FVSJSBSoyHA2IU1kgdL_J5KQ-AR8uiOryVL-Uz5tuP1re7gtpuUm6AU63YxnZ1LHhPS1FHW1W7kFNrqgyzoqS0ge7Bj9naxNxrE7rSs3hil_CxP_dmBMivm-XNObIMIQ4LMGqP-c737Yd7zws5Aw',
-    desc: '100% unpolished heirloom grains rich in natural fiber and micronutrients.',
-  },
-  {
-    id: 'millet-flour',
-    name: 'Stone-Chakki Multi-Millet Flour — 1kg',
-    category: 'Flours',
-    price: 280,
-    rating: '5.0',
-    reviews: 214,
-    badge: 'Flours • Chakki Fresh',
-    badgeColor: 'bg-pistachio-light',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuCFYOaom3q803eStNq1mIssez4o3WdRixKopmCkQ6AK5Atjcwp50583e9xGb730v0jkKmHZgnAJdjAVY2aDqdWTyQibArRpL0uc8Z58Q7acOwcKtqM3goai2Q6DyMsBMvUsYmj8dlf43xLliKO7jUlU-Rtuuu4A-EjKlOHwLyhNxhQwQ9Ndh3F2tSRBuVHm4k91jE0jDavPVv1Rc-MMFgS50bG-UwqV58ZfjOcMZoaYU9lPDdtySbnz',
-    desc: 'Slow stone-milled ragi, jowar, bajra & ancient wheat. No maida, zero bleach.',
-  },
-  {
-    id: 'methi-mathri',
-    name: 'Roasted Methi Mathri — 200g',
-    category: 'Roasted Namkeen',
-    price: 220,
-    rating: '4.9',
-    reviews: 173,
-    badge: 'Roasted • 0% Frying',
-    badgeColor: 'bg-dusty-rose',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuA6ygSpGlo17O_ySgJPiOh3uHtg7c3x7FQ70gffof708q9PkBkVpfTjYaqHylW3LcTS7QdmgG3jkbuelxivaf8l3m08dkQzghVK1kjcmj27EiWuviiarm5QUmTayWs6IqK-KOi-ZPrgHFpOKS6IamOj36kULxQYTpwPslegvTrvphmFvYUn7au4yOqIzCFInfuRorY_DbX_bz6wOA72mU5npCgrlCvIT1UhzllpfRqfiJ6_UHgY34LM',
-    desc: '100% slow baked, zero oil-bath frying, cooked with pure A2 ghee and cold-pressed oil.',
-  },
-];
-
 export default function App() {
   const { user, isAuthenticated, verifyEmail } = useAuth();
 
+  const [products, setProducts] = useState([]);
+  const [catalogError, setCatalogError] = useState('');
+  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [detailState, setDetailState] = useState(null);
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      try {
+        const all = [];
+        for (let page = 1; ; page++) {
+          const data = await readJson(await apiFetch(`/api/products?limit=100&page=${page}`));
+          all.push(...data.data);
+          if (page >= data.pages) break;
+        }
+        if (active) setProducts(all.map(p => ({ ...p, price: p.minimumPricePaise == null ? null : p.minimumPricePaise / 100 })));
+      } catch (error) { if (active) setCatalogError(error.message); }
+      finally { if (active) setCatalogLoading(false); }
+    }
+    load(); return () => { active = false; };
+  }, []);
   // Navigation & Dropdown states
   const [productsMenuOpen, setProductsMenuOpen] = useState(false);
   const [contactMenuOpen, setContactMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // View state: 'home' | 'all-products' | 'wishlist' | 'product-detail'
-  const [currentView, setCurrentView] = useState('home');
+  const route = useRoute();
+  const path = route.split('?')[0];
+  const currentView = path === '/' ? 'home' : path.startsWith('/products/') ? 'product-detail' : ['/products','/search'].includes(path) || path.startsWith('/category/') ? 'all-products' : path === '/wishlist' ? 'wishlist' : path === '/cart' || path === '/account' || path === '/checkout' || /^\/orders\/[a-z0-9-]+$/i.test(path) ? 'utility' : 'not-found';
+  const setCurrentView = view => navigate(({ home: '/', 'all-products': '/products', wishlist: '/wishlist' })[view] || '/');
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const showAllProducts = currentView === 'all-products';
 
-  // Global Wishlist / Favourites state (persisted to localStorage)
-  const [wishlist, setWishlist] = useState(() => {
-    try {
-      const saved = localStorage.getItem('yasha_wishlist');
-      return saved ? JSON.parse(saved) : ['garam-masala', 'turmeric-lakadong'];
-    } catch (e) {
-      return ['garam-masala', 'turmeric-lakadong'];
-    }
-  });
+  const shopping = useShopping();
+  const { cart, wishlist } = shopping;
+  const toggleWishlist = shopping.toggle;
 
+  const go = (event, url) => { event?.preventDefault(); setProductsMenuOpen(false); setMobileMenuOpen(false); navigate(url); };
+  const handleViewAllProducts = event => go(event, '/products');
+  const handleBackToHome = event => go(event, '/');
+  const handleViewWishlist = event => go(event, '/wishlist');
+
+  const handleSelectProduct = product => { setSearchOpen(false); navigate(`/products/${encodeURIComponent(product.slug || product.id)}`); };
+
+  // Modals & Drawers
+  const [cartOpen, setCartOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [resetPasswordToken, setResetPasswordToken] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [toastMessage, setToastMessage] = useState('');
+
+  useEffect(() => { setCartOpen(false); setAccountOpen(path === '/account'); window.scrollTo(0,0); }, [path]);
   useEffect(() => {
-    try {
-      localStorage.setItem('yasha_wishlist', JSON.stringify(wishlist));
-    } catch (e) {}
-  }, [wishlist]);
+    if (!path.startsWith('/products/')) return;
+    const controller = new AbortController(); setSelectedProduct(null); setDetailState({path, loading:true, error:''});
+    readJsonResult();
+    async function readJsonResult() {
+      try {
+        const data = await readJson(await apiFetch(`/api/products/${encodeURIComponent(decodeURIComponent(path.slice(10)))}`, { signal: controller.signal }));
+        if (!controller.signal.aborted) { setSelectedProduct(data.data); setDetailState({path, loading:false, error:''}); }
+      } catch (error) { if (!controller.signal.aborted) setDetailState({path, loading:false, error:error.status === 404 ? 'Product not found or no longer available.' : error.message}); }
 
+    }
+    return () => controller.abort();
+  }, [path]);
   // Handle email verification and reset token links from email
   useEffect(() => {
     try {
@@ -116,191 +106,30 @@ export default function App() {
         setAccountOpen(true);
         window.history.replaceState({}, document.title, window.location.pathname);
       }
-    } catch (e) {}
+    } catch {}
   }, [verifyEmail]);
 
-  const toggleWishlist = (id) => {
-    setWishlist((prev) => {
-      const exists = prev.includes(id);
-      const next = exists ? prev.filter((item) => item !== id) : [...prev, id];
-      setToastMessage(exists ? 'Removed from favourites' : 'Added to your favourites! ❤️');
-      setTimeout(() => setToastMessage(''), 3000);
-      return next;
-    });
 
-    // Asynchronously sync with MongoDB
-
+  const totalCartCount = cart.reduce((n,i)=>n+i.qty,0);
+  const cartSubtotal = cart.reduce((n,i)=>n+i.subtotalPaise,0)/100;
+  const addToCart = product => {
+    if(!product.variantId && product.variants?.length > 1){handleSelectProduct(product);return;}
+    shopping.add(product);
   };
+  const updateQuantity = shopping.quantity;
 
-  const handleViewAllProducts = (e) => {
-    if (e) e.preventDefault();
-    setProductsMenuOpen(false);
-    setMobileMenuOpen(false);
-
-    if (currentView === 'all-products') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    setIsTransitioning(true);
-    setTimeout(() => {
-      setCurrentView('all-products');
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      setTimeout(() => {
-        setIsTransitioning(false);
-      }, 50);
-    }, 220);
-  };
-
-  const handleBackToHome = (e) => {
-    if (e) e.preventDefault();
-    setProductsMenuOpen(false);
-    setMobileMenuOpen(false);
-
-    if (currentView === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    setIsTransitioning(true);
-    setTimeout(() => {
-      setCurrentView('home');
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      setTimeout(() => {
-        setIsTransitioning(false);
-      }, 50);
-    }, 220);
-  };
-
-  const handleViewWishlist = (e) => {
-    if (e) e.preventDefault();
-    setProductsMenuOpen(false);
-    setMobileMenuOpen(false);
-
-    if (currentView === 'wishlist') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    setIsTransitioning(true);
-    setTimeout(() => {
-      setCurrentView('wishlist');
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      setTimeout(() => {
-        setIsTransitioning(false);
-      }, 50);
-    }, 220);
-  };
-
-  const handleSelectProduct = (product) => {
-    if (!product) return;
-    setProductsMenuOpen(false);
-    setMobileMenuOpen(false);
-    setSearchOpen(false);
-
-    // If it's a home-page item, find corresponding full object from ALL_PRODUCTS if available
-    const fullProduct =
-      ALL_PRODUCTS.find((p) => p.id === product.id) || product;
-
-    setIsTransitioning(true);
-    setTimeout(() => {
-      setSelectedProduct(fullProduct);
-      setCurrentView('product-detail');
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      setTimeout(() => {
-        setIsTransitioning(false);
-      }, 50);
-    }, 220);
-  };
-
-  // Modals & Drawers
-  const [cartOpen, setCartOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [accountOpen, setAccountOpen] = useState(false);
-  const [resetPasswordToken, setResetPasswordToken] = useState(null);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [toastMessage, setToastMessage] = useState('');
-
-  // Cart state
-  const [cart, setCart] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem('yasha_cart') || '[]');
-      return Array.isArray(saved) ? saved.filter((item) =>
-        item && typeof item.id === 'string' && Number.isInteger(item.qty) &&
-        item.qty > 0 && Number.isFinite(item.price) && item.price >= 0
-      ) : [];
-    } catch {
-      return [];
-    }
-  });
-
+  const [filteredProducts, setFilteredProducts] = useState([]);
+  const [searchError, setSearchError] = useState('');
   useEffect(() => {
-    try {
-      localStorage.setItem('yasha_cart', JSON.stringify(cart));
-    } catch {
-      // Shopping remains available when browser storage is unavailable.
-    }
-  }, [cart]);
-
-  const totalCartCount = useMemo(
-    () => cart.reduce((acc, item) => acc + item.qty, 0),
-    [cart]
-  );
-
-  const cartSubtotal = useMemo(
-    () => cart.reduce((acc, item) => acc + item.price * item.qty, 0),
-    [cart]
-  );
-
-  const addToCart = (product) => {
-    const addQty = product.qty || 1;
-    setCart((prev) => {
-      const existing = prev.find((item) => item.id === product.id);
-      if (existing) {
-        return prev.map((item) =>
-          item.id === product.id ? { ...item, qty: item.qty + addQty } : item
-        );
-      }
-      return [
-        ...prev,
-        {
-          id: product.id,
-          name: product.name,
-          price: product.price,
-          qty: addQty,
-          image: product.image,
-        },
-      ];
-    });
-    setToastMessage(`Added "${product.name.split('—')[0].split('(')[0].trim()}" to cart!`);
-    setTimeout(() => setToastMessage(''), 3000);
-  };
-
-  const updateQuantity = (id, delta) => {
-    setCart((prev) =>
-      prev
-        .map((item) => {
-          if (item.id === id) {
-            const newQty = item.qty + delta;
-            return newQty > 0 ? { ...item, qty: newQty } : null;
-          }
-          return item;
-        })
-        .filter(Boolean)
-    );
-  };
-
-  const filteredProducts = useMemo(() => {
-    const source = ALL_PRODUCTS && ALL_PRODUCTS.length ? ALL_PRODUCTS : PRODUCTS;
-    if (!searchQuery.trim()) return source.slice(0, 8);
-    const q = searchQuery.toLowerCase();
-    return source.filter(
-      (p) =>
-        p.name.toLowerCase().includes(q) ||
-        (p.category && p.category.toLowerCase().includes(q)) ||
-        (p.desc && p.desc.toLowerCase().includes(q))
-    );
-  }, [searchQuery]);
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const data = await readJson(await apiFetch(`/api/products?limit=8&search=${encodeURIComponent(searchQuery)}`, { signal: controller.signal }));
+        setFilteredProducts(data.data.map(p => ({ ...p, price: p.minimumPricePaise == null ? null : p.minimumPricePaise / 100 }))); setSearchError('');
+      } catch(error) { if(error.name !== 'AbortError') { setFilteredProducts([]); setSearchError(error.message); } }
+    },300);
+    return () => { clearTimeout(timer); controller.abort(); };
+  },[searchQuery]);
 
   // Smooth scroll handler
   const handleNavClick = (e, targetId) => {
@@ -309,6 +138,7 @@ export default function App() {
     setProductsMenuOpen(false);
     setContactMenuOpen(false);
 
+    if (targetId.startsWith('category-')) { navigate('/category/' + targetId.slice(9)); return; }
     if (targetId === 'home') {
       handleBackToHome(e);
       return;
@@ -367,6 +197,13 @@ export default function App() {
 
   return (
     <div id="home" className="bg-canvas-cream text-cocoa-ink font-body-md antialiased selection:bg-blush-peach selection:text-cocoa-ink min-h-screen relative">
+      {['home','wishlist'].includes(currentView) && catalogLoading && <p role="status" className="text-center p-4">Loading products...</p>}
+      {['home','wishlist'].includes(currentView) && catalogError && <p role="alert" className="text-center p-4">{catalogError} <button onClick={() => window.location.reload()}>Retry</button></p>}
+      {['home','wishlist'].includes(currentView) && !catalogLoading && !catalogError && !products.length && <p className="text-center p-4">No products are currently available.</p>}
+      {currentView === 'home' && <nav aria-label="Shop categories" className="flex flex-wrap justify-center gap-5 p-4">{[...new Set(products.map(p=>p.category))].map(category => <a key={category} href={`/category/${category.toLowerCase().replaceAll(' ','-')}`} onClick={e=>{e.preventDefault();navigate(e.currentTarget.pathname);}}>{category}</a>)}</nav>}
+      {shopping.error && <p role="alert" className="p-4 text-center">{shopping.error} <button onClick={shopping.retry}>Retry shopping</button></p>}
+      {shopping.notice && <p role="status" className="p-3 text-center">{shopping.notice}</p>}
+      {shopping.loading && <p role="status" className="text-center">Loading shopping data...</p>}
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 bg-cocoa-ink text-canvas-cream px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 border border-border-warm animate-bounce transition-all">
@@ -396,7 +233,7 @@ export default function App() {
 
       {/* 2. NAVIGATION HEADER (Featuring the 4 exact categories) */}
       <header className="w-full sticky top-0 z-40 border-b border-border-warm bg-canvas-cream text-cocoa-ink shadow-sm">
-        <div className="w-full max-w-[1500px] mx-auto px-6 md:px-12 h-24 flex items-center justify-between gap-6">
+        <div className="w-full max-w-[1500px] mx-auto px-3 sm:px-6 md:px-12 h-24 flex items-center justify-between gap-2 sm:gap-6">
           {/* Mobile Hamburger Toggle (Visible on screens < lg) */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -416,7 +253,7 @@ export default function App() {
                   ? 'text-terracotta-accent font-bold'
                   : 'text-cocoa-ink hover:text-terracotta-accent'
               }`}
-              href="#home"
+              href="/"
               onClick={handleBackToHome}
             >
               HOME
@@ -429,7 +266,7 @@ export default function App() {
               ABOUT
             </a>
 
-            {/* ALL PRODUCTS Dropdown Menu */}
+            {/* ALL products Dropdown Menu */}
             <div
               className="relative inline-flex items-center cursor-pointer py-2"
               onMouseEnter={() => setProductsMenuOpen(true)}
@@ -441,10 +278,10 @@ export default function App() {
                     ? 'text-terracotta-accent font-bold'
                     : 'hover:text-terracotta-accent'
                 }`}
-                href="#all-products"
+                href="/products"
                 onClick={handleViewAllProducts}
               >
-                <span>ALL PRODUCTS</span>
+                <span>ALL products</span>
                 <span
                   className={`material-symbols-outlined text-[16px] text-cocoa-ink/70 group-hover:text-terracotta-accent transition-transform duration-200 ${productsMenuOpen ? 'rotate-180 text-terracotta-accent' : ''
                     }`}
@@ -538,7 +375,7 @@ export default function App() {
 
                   <div className="my-1.5 border-t border-border-warm"></div>
                   <a
-                    href="#all-products"
+                    href="/products"
                     onClick={handleViewAllProducts}
                     className="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-cream-subtle hover:bg-blush-peach/40 text-[12px] font-semibold tracking-wide text-cocoa-ink transition-colors"
                   >
@@ -621,23 +458,23 @@ export default function App() {
           </nav>
 
           {/* Centered Brand Identity with exact emblem and typography */}
-          <div className="flex-shrink-0 text-center px-4">
+          <div className="flex-shrink-0 text-center sm:px-4">
             <a
-              className="flex items-center justify-center gap-3 select-none group cursor-pointer"
-              href="#home"
+              className="flex items-center justify-center gap-1 sm:gap-3 select-none group cursor-pointer"
+              href="/"
               onClick={handleBackToHome}
               aria-label="Yasha Naturals Home"
             >
               <img
                 alt="Yasha Naturals Emblem"
-                className="h-[72px] md:h-[76px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className="h-12 w-11 sm:h-[72px] sm:w-[72px] md:h-[76px] object-contain transition-transform duration-300 group-hover:scale-105"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxA86yNhXdfXSXnKABTZOMohN8MSJ-g80ABuS2QXTwF62NQ-E38AaNd9yVIzrXeW6Nk4QAuEh8bEYoUR-85rpj6DoY_YsxcKwi7UuDIeCypdN8ugA8XbXmjvKxHQBT5gRNwOeuy5A83CLTpDl9xVUMNYtOg8Dw4Vef3m3LgwwkR-pNEPpwBtdNBT_YpuPGRZrdfPqjjMy3Q2nyHF9tl4fXHD3F_CvH8fqcJbHQIAlh5JWP1knbZitKcIC4C67PBy63qQ"
               />
               <div className="text-left flex flex-col justify-center">
-                <span className="font-headline-xl text-[24px] md:text-[28px] text-cocoa-ink tracking-tight font-normal leading-none">
+                <span className="font-headline-xl text-[18px] sm:text-[24px] md:text-[28px] text-cocoa-ink tracking-tight font-normal leading-none">
                   YASHA
                 </span>
-                <span className="font-label-sm text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-cocoa-ink/70 font-semibold mt-0.5">
+                <span className="font-label-sm text-[8px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-cocoa-ink/70 font-semibold mt-0.5">
                   NATURALS
                 </span>
               </div>
@@ -645,16 +482,16 @@ export default function App() {
           </div>
 
           {/* Right Side Actions & Harmonized Shop Pill Button */}
-          <div className="flex-1 flex items-center justify-end gap-3 sm:gap-6">
+          <div className="flex-1 min-w-0 flex items-center justify-end gap-0.5 sm:gap-6">
             <button
               aria-label="Account"
-              onClick={() => setAccountOpen(true)}
+              onClick={() => navigate('/account')}
               className={`text-cocoa-ink hover:text-terracotta-accent transition-all p-1.5 rounded-full hover:bg-surface-cream-subtle flex items-center gap-1.5 ${
                 isAuthenticated ? 'bg-blush-peach/60 px-3 py-1.5 text-terracotta-accent border border-terracotta-accent/30 shadow-xs' : ''
               }`}
               title={isAuthenticated ? `Signed in as ${user?.name || user?.email}` : 'Sign In / Account'}
             >
-              <span className="material-symbols-outlined text-[22px]">person</span>
+              <span className="material-symbols-outlined inline-block w-[22px] overflow-hidden whitespace-nowrap text-[22px]">person</span>
               {isAuthenticated && (
                 <span className="text-[12px] font-semibold max-w-[90px] truncate hidden sm:inline">
                   {user?.name ? user.name.split(' ')[0] : 'Account'}
@@ -666,7 +503,7 @@ export default function App() {
               onClick={() => setSearchOpen(true)}
               className="text-cocoa-ink hover:text-terracotta-accent transition-colors p-1.5 rounded-full hover:bg-surface-cream-subtle cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[22px]">search</span>
+              <span className="material-symbols-outlined inline-block w-[22px] overflow-hidden whitespace-nowrap text-[22px]">search</span>
             </button>
             {/* Heart / Favourites Button with live badge */}
             <button
@@ -678,7 +515,7 @@ export default function App() {
               title="View Favourites"
             >
               <span
-                className="material-symbols-outlined text-[22px]"
+                className="material-symbols-outlined inline-block w-[22px] overflow-hidden whitespace-nowrap text-[22px]"
                 style={{ fontVariationSettings: wishlist.length > 0 ? "'FILL' 1" : "'FILL' 0" }}
               >
                 favorite
@@ -694,7 +531,7 @@ export default function App() {
               onClick={() => setCartOpen(true)}
               className="relative text-cocoa-ink hover:text-terracotta-accent transition-colors p-1.5 rounded-full hover:bg-surface-cream-subtle cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[22px]">shopping_bag</span>
+              <span className="material-symbols-outlined inline-block w-[22px] overflow-hidden whitespace-nowrap text-[22px]">shopping_bag</span>
               {totalCartCount > 0 && (
                 <span className="absolute 0 top-0.5 right-0.5 bg-terracotta-accent text-canvas-cream font-label-sm text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
                   {totalCartCount}
@@ -702,7 +539,7 @@ export default function App() {
               )}
             </button>
             <a
-              className="rounded-full border-2 border-cocoa-ink bg-butter-yellow px-5 sm:px-6 py-1.5 font-headline-md text-[14px] sm:text-[15px] font-bold tracking-wider text-cocoa-ink transition-transform duration-150 hover:bg-terracotta-accent hover:text-canvas-cream cursor-pointer"
+              className="hidden sm:inline-flex rounded-full border-2 border-cocoa-ink bg-butter-yellow px-5 sm:px-6 py-1.5 font-headline-md text-[14px] sm:text-[15px] font-bold tracking-wider text-cocoa-ink transition-transform duration-150 hover:bg-terracotta-accent hover:text-canvas-cream cursor-pointer"
               href="#shop-all"
               onClick={(e) => handleNavClick(e, 'shop-all')}
             >
@@ -719,7 +556,7 @@ export default function App() {
                 className={`transition-colors py-1 flex items-center justify-between cursor-pointer ${
                   currentView === 'home' ? 'text-terracotta-accent font-bold' : 'hover:text-terracotta-accent'
                 }`}
-                href="#home"
+                href="/"
                 onClick={handleBackToHome}
               >
                 <span>HOME</span>
@@ -729,7 +566,7 @@ export default function App() {
                 className={`transition-colors py-1 flex items-center justify-between cursor-pointer ${
                   currentView === 'wishlist' ? 'text-terracotta-accent font-bold' : 'hover:text-terracotta-accent'
                 }`}
-                href="#wishlist"
+                href="/wishlist"
                 onClick={handleViewWishlist}
               >
                 <span className="flex items-center gap-2">
@@ -823,7 +660,9 @@ export default function App() {
                 autoFocus
                 type="text"
                 placeholder="Search spices, millets, flours, mathris..."
+                onKeyDown={e => { if(e.key === 'Enter') { setSearchOpen(false); navigate(`/search?search=${encodeURIComponent(searchQuery)}`); } }}
                 value={searchQuery}
+                maxLength={200}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full bg-transparent text-cocoa-ink placeholder-cocoa-ink/50 text-[16px] outline-none font-body-md"
               />
@@ -857,7 +696,7 @@ export default function App() {
                 ))
               ) : (
                 <div className="text-center py-8 text-cocoa-ink/60 text-[14px]">
-                  No products found for &quot;{searchQuery}&quot;. Try &quot;turmeric&quot;, &quot;millet&quot;, or &quot;mathri&quot;.
+                  {searchError || <>No products found for &quot;{searchQuery}&quot;.</>} Try &quot;turmeric&quot;, &quot;millet&quot;, or &quot;mathri&quot;.
                 </div>
               )}
             </div>
@@ -870,7 +709,7 @@ export default function App() {
         <div className="fixed inset-0 z-50 flex justify-end animate-fadeIn">
           <div
             className="fixed inset-0 bg-black/35 backdrop-blur-[2px]"
-            onClick={() => setCartOpen(false)}
+            onClick={() => { setCartOpen(false); if(path === '/cart') navigate('/products'); }}
           ></div>
           <div className="relative w-full max-w-md bg-canvas-cream h-full shadow-2xl z-10 flex flex-col border-l border-border-warm">
             {/* Drawer Header */}
@@ -884,22 +723,22 @@ export default function App() {
                 </h3>
               </div>
               <button
-                onClick={() => setCartOpen(false)}
+                onClick={() => { setCartOpen(false); if(path === '/cart') navigate('/products'); }}
                 className="text-cocoa-ink/60 hover:text-cocoa-ink p-1 rounded-full hover:bg-surface-cream-subtle"
               >
                 <span className="material-symbols-outlined text-[24px]">close</span>
               </button>
             </div>
 
-            {/* Free Shipping Banner */}
-            <div className="bg-butter-yellow/40 px-6 py-2.5 text-[12px] text-cocoa-ink flex items-center justify-between border-b border-border-warm font-medium">
-              <span>{cartSubtotal >= 499 ? '🎉 Free delivery unlocked!' : `Add ₹${499 - cartSubtotal} more for free delivery`}</span>
-              <span className="text-terracotta-accent font-semibold">Standard Shipping</span>
-            </div>
+
 
             {/* Cart Items List */}
             <div className="flex-1 overflow-y-auto p-6 space-y-4">
-              {cart.length === 0 ? (
+              {!shopping.cartReady ? (
+                <p role="status">{shopping.loading ? 'Loading your cart...' : 'Your cart is unavailable.'}
+                  {!shopping.loading && <button type="button" className="ml-2 underline" onClick={shopping.retry}>Retry cart</button>}
+                </p>
+              ) : cart.length === 0 ? (
                 <div className="text-center py-16 space-y-3">
                   <span className="material-symbols-outlined text-[48px] text-cocoa-ink/40">
                     remove_shopping_cart
@@ -984,17 +823,17 @@ export default function App() {
                   </div>
                   <div className="border-t border-border-warm pt-2 flex justify-between font-headline-sm text-[18px] text-cocoa-ink font-bold">
                     <span>Total</span>
-                    <span>₹{cartSubtotal >= 499 ? cartSubtotal : cartSubtotal + 50}</span>
+                    <span>₹{cartSubtotal}</span>
                   </div>
                 </div>
                 <button
                   onClick={() => {
-                    alert('Order checkout simulation completed! Thank you for choosing Yasha Naturals.');
+                    navigate('/cart');
                     setCartOpen(false);
                   }}
                   className="w-full bg-terracotta-accent hover:bg-secondary text-canvas-cream py-3.5 rounded-full font-label-md font-semibold tracking-wider text-[14px] transition-all flex items-center justify-center gap-2 shadow-sm"
                 >
-                  <span>Proceed to Checkout</span>
+                  <span>Review cart</span>
                   <span className="material-symbols-outlined text-[18px]">lock</span>
                 </button>
               </div>
@@ -1007,6 +846,7 @@ export default function App() {
       <AccountAuthModal
         isOpen={accountOpen}
         onClose={() => {
+          if(path === '/account') navigate('/');
           setAccountOpen(false);
           setResetPasswordToken(null);
         }}
@@ -1028,8 +868,11 @@ export default function App() {
             : 'opacity-100 translate-y-0 scale-100'
         }`}
       >
-        {currentView === 'product-detail' && (
+        {currentView === 'product-detail' && (detailState?.path !== path || detailState.loading) && <p role="status" className="p-6">Loading product...</p>}
+        {currentView === 'product-detail' && detailState?.path === path && detailState.error && <p role="alert" className="p-6">{detailState.error} <button onClick={() => window.location.reload()}>Retry</button></p>}
+        {currentView === 'product-detail' && detailState?.path === path && selectedProduct && (
           <ProductDetailPage
+            products={products}
             product={selectedProduct}
             onBackToHome={handleBackToHome}
             onBackToCatalog={handleViewAllProducts}
@@ -1042,6 +885,7 @@ export default function App() {
         )}
         {currentView === 'all-products' && (
           <AllProductsPage
+            products={products}
             onBack={handleBackToHome}
             addToCart={addToCart}
             wishlist={wishlist}
@@ -1049,8 +893,11 @@ export default function App() {
             onSelectProduct={handleSelectProduct}
           />
         )}
-        {currentView === 'wishlist' && (
+        {currentView === 'wishlist' && !shopping.loading && !shopping.wishlistReady &&
+          <p role="status" className="p-6">Your favourites are unavailable. <button type="button" className="underline" onClick={shopping.retry}>Retry shopping</button></p>}
+        {currentView === 'wishlist' && !catalogLoading && !catalogError && shopping.wishlistReady && (
           <WishlistPage
+            products={products}
             wishlistIds={wishlist}
             onToggleWishlist={toggleWishlist}
             addToCart={addToCart}
@@ -1059,6 +906,10 @@ export default function App() {
             onSelectProduct={handleSelectProduct}
           />
         )}
+        {path === '/cart' && <CartPage shopping={shopping} />}
+        {path === '/checkout' && <CheckoutPage key={user?._id||user?.id||'guest'} shopping={shopping} />}
+        {/^\/orders\/[a-z0-9-]+$/i.test(path) && <OrderConfirmationPage key={path + (user?._id||user?.id||'guest')} orderNumber={path.slice(8)} />}
+        {currentView === 'not-found' && <p className="p-10 text-center">Page not found. <button onClick={() => navigate('/products')}>Browse products</button></p>}
         {currentView === 'home' && (
           <>
       {/* 3. HERO SECTION — EDITORIAL TWO-COLUMN WITH IMAGE MARQUEE */}
@@ -1436,7 +1287,7 @@ export default function App() {
             </div>
             <a
               className="inline-flex items-center gap-1.5 text-cocoa-ink font-label-md hover:text-terracotta-accent transition-colors pb-1 border-b border-cocoa-ink cursor-pointer"
-              href="#all-products"
+              href="/products"
               onClick={handleViewAllProducts}
             >
               <span>View All Products</span>
@@ -1617,7 +1468,7 @@ export default function App() {
 
           {/* 4-Column Product Grid with Picture Hover Enhancements & Staggered Reveal */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {PRODUCTS.map((product, idx) => (
+            {products.filter(p => p.isFeatured).map((product, idx) => (
               <div
                 key={product.id}
                 id={`product-${product.id}`}
@@ -1807,308 +1658,9 @@ export default function App() {
       <section className="w-full py-space-xl bg-canvas-cream border-b border-border-warm" id="sourcing"></section>
 
       {/* 8. HOMEMADE GIFT BOXES AND CURATED COLLECTIONS */}
-      <section className="w-full py-space-xl bg-dusty-rose/25 border-b border-border-warm scroll-mt-24" id="gift-boxes">
-        <div className="max-w-[1320px] mx-auto px-margin space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 scroll-reveal is-revealed">
-            <div>
-              <span className="font-label-sm uppercase tracking-widest text-terracotta-accent">
-                <span style={{ letterSpacing: '0.1em' }}>Gifts from Our Kitchen</span>
-              </span>
-              <h2 className="font-headline-xl text-headline-xl text-cocoa-ink font-normal mt-1">
-                Thoughtful Homemade Gifts
-              </h2>
-              <p className="font-body-md text-cocoa-ink/75 mt-1">
-                <span style={{ color: 'rgba(93, 67, 54, 0.75)' }}>
-                  Share the flavours of home with our specially put-together gift boxes
-                </span>
-                <br />
-              </p>
-            </div>
-            <a
-              className="bg-terracotta-accent text-canvas-cream font-label-md px-6 py-2.5 rounded-lg hover:bg-secondary transition-colors duration-200 cursor-pointer"
-              href="#gift-boxes"
-              onClick={(e) => handleNavClick(e, 'gift-boxes')}
-            >
-              Shop Gift Collections
-            </a>
-          </div>
 
-          {/* 3 Gift Collection Cards with interactive picture hover & staggered entrance */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Gift 1 */}
-            <div
-              className="bg-canvas-cream border border-border-warm rounded-xl p-5 flex flex-col justify-between group hover:border-cocoa-ink hover:shadow-[0_16px_32px_rgba(93,67,54,0.12)] transition-all duration-300 cursor-pointer scroll-reveal picture-card is-revealed"
-              style={{ transitionDelay: '0ms' }}
-            >
-              <div>
-                <div className="aspect-[4/3] rounded-lg overflow-hidden bg-blush-peach/40 border border-border-warm mb-4 relative">
-                  <img
-                    alt="Gift hamper box of foundational Indian masalas"
-                    className="w-full h-full object-cover interactive-img"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjN1IfDa4dbdMsSyf_VBKqdvoFjf2dT0xtBSVUGDgr1NbM9JPgO8kTzgXQbk9E2JA4WwNjLizNJsQpY-DWJb5ALxXzB5rkECoujkkCX0EgKLwPf8t5U6ogmKEi1__8_SGvs_GvL9wwspgGmTL1umhr0ypu1EKHcUHxvnLu-xFe--1PmBlpBcB3nzEGpWyU2AhAHR8kLgYU1QDKlEylmyEws-4uPM7Am6bqY_EzglU7sQSG2S6gyN4a"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-cocoa-ink/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-                  <span className="absolute top-2.5 right-2.5 bg-canvas-cream/90 text-cocoa-ink text-[11px] font-semibold px-2 py-0.5 rounded shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    Gift Packaging
-                  </span>
-                </div>
-                <span className="font-label-sm text-terracotta-accent uppercase">Spices Collection</span>
-                <h3 className="font-headline-sm text-headline-sm text-cocoa-ink mt-1 group-hover:text-terracotta-accent transition-colors">
-                  The Everyday Masala Box
-                </h3>
-                <p className="font-body-sm text-cocoa-ink/75 mt-1">
-                  Set of 4 stone-ground foundational cooking spices in embossed glass jars with handcrafted wooden scoop.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-border-warm flex items-center justify-between">
-                <span className="font-headline-sm text-[20px] text-cocoa-ink">₹850</span>
-                <button
-                  onClick={() => addToCart({ id: 'gift-masala', name: 'The Everyday Masala Box', price: 850, image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDjN1IfDa4dbdMsSyf_VBKqdvoFjf2dT0xtBSVUGDgr1NbM9JPgO8kTzgXQbk9E2JA4WwNjLizNJsQpY-DWJb5ALxXzB5rkECoujkkCX0EgKLwPf8t5U6ogmKEi1__8_SGvs_GvL9wwspgGmTL1umhr0ypu1EKHcUHxvnLu-xFe--1PmBlpBcB3nzEGpWyU2AhAHR8kLgYU1QDKlEylmyEws-4uPM7Am6bqY_EzglU7sQSG2S6gyN4a' })}
-                  className="bg-surface-cream-subtle border border-cocoa-ink text-cocoa-ink font-label-md px-4 py-1.5 rounded-lg hover:bg-blush-peach transition-colors"
-                >
-                  Select Box
-                </button>
-              </div>
-            </div>
 
-            {/* Gift 2 */}
-            <div
-              className="bg-canvas-cream border border-border-warm rounded-xl p-5 flex flex-col justify-between group hover:border-cocoa-ink hover:shadow-[0_16px_32px_rgba(93,67,54,0.12)] transition-all duration-300 cursor-pointer scroll-reveal picture-card is-revealed"
-              style={{ transitionDelay: '120ms' }}
-            >
-              <div>
-                <div className="aspect-[4/3] rounded-lg overflow-hidden bg-butter-yellow/30 border border-border-warm mb-4 relative">
-                  <img
-                    alt="Artisanal healthy snack box with roasted mathris and millets"
-                    className="w-full h-full object-cover interactive-img"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxCKIpiaQEx0VpKKTSmamPL3OQDiVioVZImHHWMX97ztoElIJTSWgLBpM8N9vaj7DL9At25z2NLo3Al_IFD75A66rP6LN9QA-FoOyrr1ANJXmWNF2ifFFk5Ub_hK_e5_kaGmCSsmHzM2g0799_fnh6cavtmcm2zMgzSHYYOp2j4ibIyBwS0KpWo4XWrWkrW1HjTNzvYh3tV1774PPPb1D73UPsKuwWlphMCSSjOPu2cEIHXho2w9Lr"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-cocoa-ink/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-                  <span className="absolute top-2.5 right-2.5 bg-canvas-cream/90 text-cocoa-ink text-[11px] font-semibold px-2 py-0.5 rounded shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    Gift Packaging
-                  </span>
-                </div>
-                <span className="font-label-sm text-terracotta-accent uppercase">Zero-Fry Crunch</span>
-                <h3 className="font-headline-sm text-headline-sm text-cocoa-ink mt-1 group-hover:text-terracotta-accent transition-colors">
-                  The Roasted Namkeen Hamper
-                </h3>
-                <p className="font-body-sm text-cocoa-ink/75 mt-1">
-                  Trio of 100% slow-roasted spiced mathris, roasted makhana, and crunchy millet crisps with zero palm oil.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-border-warm flex items-center justify-between">
-                <span className="font-headline-sm text-[20px] text-cocoa-ink">₹780</span>
-                <button
-                  onClick={() => addToCart({ id: 'gift-namkeen', name: 'The Roasted Namkeen Hamper', price: 780, image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDxCKIpiaQEx0VpKKTSmamPL3OQDiVioVZImHHWMX97ztoElIJTSWgLBpM8N9vaj7DL9At25z2NLo3Al_IFD75A66rP6LN9QA-FoOyrr1ANJXmWNF2ifFFk5Ub_hK_e5_kaGmCSsmHzM2g0799_fnh6cavtmcm2zMgzSHYYOp2j4ibIyBwS0KpWo4XWrWkrW1HjTNzvYh3tV1774PPPb1D73UPsKuwWlphMCSSjOPu2cEIHXho2w9Lr' })}
-                  className="bg-surface-cream-subtle border border-cocoa-ink text-cocoa-ink font-label-md px-4 py-1.5 rounded-lg hover:bg-blush-peach transition-colors"
-                >
-                  Select Box
-                </button>
-              </div>
-            </div>
 
-            {/* Gift 3 */}
-            <div
-              className="bg-canvas-cream border border-border-warm rounded-xl p-5 flex flex-col justify-between group hover:border-cocoa-ink hover:shadow-[0_16px_32px_rgba(93,67,54,0.12)] transition-all duration-300 cursor-pointer scroll-reveal picture-card is-revealed"
-              style={{ transitionDelay: '240ms' }}
-            >
-              <div>
-                <div className="aspect-[4/3] rounded-lg overflow-hidden bg-pistachio-light/40 border border-border-warm mb-4 relative">
-                  <img
-                    alt="Grand festive culinary hamper box"
-                    className="w-full h-full object-cover interactive-img"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDawFb6A0GE6mx1y_CckAdfn6zBwh5X_poBPpUAxYbB3uNfsX1__lKRIdyXYu9EYUXiyWLUzt2MXURVNdCqI_90uUTPbT2g0_CdWYjYuxa-J1kDv3P2rsbNiGN8MoiqU2ewaNu_pdVuHqTdnQG2le8y9GbjuNgAXGGa_DuykTKx8VIjIonsLOv68EbZFF1g-5nFyUFSJndYzogd9c1DXNyTEJ8FFBUx7P4hnQTrVRSh_zdNGmxtvw-A"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-cocoa-ink/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-                  <span className="absolute top-2.5 right-2.5 bg-canvas-cream/90 text-cocoa-ink text-[11px] font-semibold px-2 py-0.5 rounded shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    Gift Packaging
-                  </span>
-                </div>
-                <span className="font-label-sm text-terracotta-accent uppercase">All 4 Categories</span>
-                <h3 className="font-headline-sm text-headline-sm text-cocoa-ink mt-1 group-hover:text-terracotta-accent transition-colors">
-                  Heritage Pantry Treasure Box
-                </h3>
-                <p className="font-body-sm text-cocoa-ink/75 mt-1">
-                  Complete tasting collection: signature garam masala, native foxtail millets, stone chakki flour, and roasted namkeen.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-border-warm flex items-center justify-between">
-                <span className="font-headline-sm text-[20px] text-cocoa-ink">₹1,450</span>
-                <button
-                  onClick={() => addToCart({ id: 'gift-treasure', name: 'Heritage Pantry Treasure Box', price: 1450, image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDawFb6A0GE6mx1y_CckAdfn6zBwh5X_poBPpUAxYbB3uNfsX1__lKRIdyXYu9EYUXiyWLUzt2MXURVNdCqI_90uUTPbT2g0_CdWYjYuxa-J1kDv3P2rsbNiGN8MoiqU2ewaNu_pdVuHqTdnQG2le8y9GbjuNgAXGGa_DuykTKx8VIjIonsLOv68EbZFF1g-5nFyUFSJndYzogd9c1DXNyTEJ8FFBUx7P4hnQTrVRSh_zdNGmxtvw-A' })}
-                  className="bg-surface-cream-subtle border border-cocoa-ink text-cocoa-ink font-label-md px-4 py-1.5 rounded-lg hover:bg-blush-peach transition-colors"
-                >
-                  Select Box
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 9. CUSTOMER LOVE (COMMUNITY REVIEWS) */}
-      <section className="w-full py-space-xl bg-canvas-cream border-b border-border-warm">
-        <div className="max-w-[1320px] mx-auto px-margin space-y-10">
-          <div className="text-center max-w-xl mx-auto space-y-2 scroll-reveal is-revealed">
-            <span className="font-label-sm uppercase tracking-widest text-terracotta-accent">
-              Customer testimonials
-            </span>
-            <h2 className="font-headline-xl text-headline-xl text-cocoa-ink font-normal">
-              <p data-pm-slice="1 1 []">Kind Words from Our Customers</p>
-            </h2>
-            <div className="font-body-md text-cocoa-ink/75">
-              <p data-pm-slice="1 1 []">
-                We&apos;re happy to be part of your everyday meals and special moments
-              </p>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Review 1 */}
-            <div
-              className="bg-surface-cream-subtle border border-border-warm rounded-xl p-6 flex flex-col justify-between space-y-4 hover:border-cocoa-ink hover:shadow-md transition-all duration-300 scroll-reveal is-revealed"
-              style={{ transitionDelay: '0ms' }}
-            >
-              <div className="space-y-3">
-                <div className="flex text-terracotta-accent">
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
-                </div>
-                <p className="font-headline-sm text-[18px] text-cocoa-ink italic leading-snug">
-                  &quot;Finally, a roasted namkeen that isn&apos;t drenched in palm oil or deep fried! The roasted mathris are crisp, light on the stomach, and remind me of tea afternoons at my nani&apos;s home.&quot;
-                </p>
-              </div>
-              <div className="pt-4 border-t border-border-warm flex items-center justify-between">
-                <span className="font-label-md text-cocoa-ink">Priya M.</span>
-                <span className="font-body-sm text-cocoa-ink/60">Bengaluru</span>
-              </div>
-            </div>
-
-            {/* Review 2 */}
-            <div
-              className="bg-blush-peach/30 border border-border-warm rounded-xl p-6 flex flex-col justify-between space-y-4 hover:border-cocoa-ink hover:shadow-md transition-all duration-300 scroll-reveal is-revealed"
-              style={{ transitionDelay: '120ms' }}
-            >
-              <div className="space-y-3">
-                <div className="flex text-terracotta-accent">
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
-                </div>
-                <p className="font-headline-sm text-[18px] text-cocoa-ink italic leading-snug">
-                  &quot;The multi-millet stone chakki flour makes the softest rotis with immense earthy flavor. Knowing there are zero preservatives or maida gives us total peace of mind.&quot;
-                </p>
-              </div>
-              <div className="pt-4 border-t border-border-warm flex items-center justify-between">
-                <span className="font-label-md text-cocoa-ink">Ananya S.</span>
-                <span className="font-body-sm text-cocoa-ink/60">Delhi</span>
-              </div>
-            </div>
-
-            {/* Review 3 */}
-            <div
-              className="bg-pistachio-light/30 border border-border-warm rounded-xl p-6 flex flex-col justify-between space-y-4 hover:border-cocoa-ink hover:shadow-md transition-all duration-300 scroll-reveal is-revealed"
-              style={{ transitionDelay: '240ms' }}
-            >
-              <div className="space-y-3">
-                <div className="flex text-terracotta-accent">
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
-                </div>
-                <p className="font-headline-sm text-[18px] text-cocoa-ink italic leading-snug">
-                  &quot;The unpolished foxtail millets and hand-ground spices have transformed our weekday cooking. You can literally smell the honest difference in every single grain.&quot;
-                </p>
-              </div>
-              <div className="pt-4 border-t border-border-warm flex items-center justify-between">
-                <span className="font-label-md text-cocoa-ink">Kavita R.</span>
-                <span className="font-body-sm text-cocoa-ink/60">Mumbai</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* 10. NEWSLETTER & RECIPES */}
       <section className="w-full bg-canvas-cream pt-space-xl scroll-mt-24" id="recipes">

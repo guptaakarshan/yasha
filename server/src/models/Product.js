@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 const galleryImageSchema = new mongoose.Schema(
   {
     id: { type: String, required: true },
+    alt: { type: String, default: '' },
     label: { type: String, required: true }, // e.g. OVERVIEW, RAW HARVEST, STONE CRUSH, CULINARY USE
     src: { type: String, required: true },
   },
@@ -23,9 +24,9 @@ const variantSchema = new mongoose.Schema(
 
 const provenanceSchema = new mongoose.Schema(
   {
-    origin: { type: String, default: 'Jaintia Hills, Meghalaya' },
-    purity: { type: String, default: 'Zero Lead Chromate' },
-    heirloom: { type: String, default: 'Non-Irradiated Rhizome' },
+    origin: { type: String, default: '' },
+    purity: { type: String, default: '' },
+    heirloom: { type: String, default: '' },
   },
   { _id: false }
 );
@@ -39,6 +40,22 @@ const productSchema = new mongoose.Schema(
       trim: true,
       index: true,
     },
+    slug: { type: String, unique: true, sparse: true, trim: true },
+    status: { type: String, enum: ['draft', 'published', 'archived'], default: 'draft', index: true },
+    shortDescription: { type: String, default: '' },
+    detailedDescription: { type: String, default: '' },
+    seoTitle: { type: String, default: '' },
+    seoDescription: { type: String, default: '' },
+    ingredients: { type: [String], default: [] },
+    allergens: { type: [String], default: [] },
+    nutrition: { type: mongoose.Schema.Types.Mixed, default: null },
+    shelfLifeDays: { type: Number, min: 0 },
+    storageInstructions: { type: String, default: '' },
+    manufacturer: { type: String, default: '' },
+    verifiedInformation: { type: [String], default: [] },
+    catalogVersion: { type: Number },
+    seedSource: { type: String },
+    seedComplete: { type: Boolean },
     name: {
       type: String,
       required: [true, 'Product name is required'],
@@ -70,7 +87,7 @@ const productSchema = new mongoose.Schema(
     },
     rating: {
       type: Number,
-      default: 5.0,
+      default: 0,
       min: 0,
       max: 5,
     },
@@ -101,7 +118,7 @@ const productSchema = new mongoose.Schema(
     },
     image: {
       type: String,
-      required: [true, 'Primary product image is required'],
+      required: function () { return this.status === 'published'; },
       trim: true,
     },
     galleryImages: [galleryImageSchema],
@@ -112,12 +129,7 @@ const productSchema = new mongoose.Schema(
     variants: [variantSchema],
     trustGuarantees: {
       type: [String],
-      default: [
-        '100% Unadulterated',
-        'Zero Artificial Dyes & Fillers',
-        'Ground at Ambient Room Temp',
-        'Compostable Inner Sealed Liner',
-      ],
+      default: [],
     },
     inStock: {
       type: Boolean,
@@ -126,7 +138,7 @@ const productSchema = new mongoose.Schema(
     },
     stockQuantity: {
       type: Number,
-      default: 100,
+      default: 0,
       min: 0,
     },
     isFeatured: {
@@ -142,6 +154,7 @@ const productSchema = new mongoose.Schema(
     ],
   },
   {
+    optimisticConcurrency: true,
     timestamps: true,
     toJSON: { virtuals: true },
     toObject: { virtuals: true },
@@ -164,5 +177,6 @@ productSchema.index({
   tags: 'text',
 });
 
+productSchema.index({ status: 1, category: 1, createdAt: -1 });
 const Product = mongoose.model('Product', productSchema);
 export default Product;

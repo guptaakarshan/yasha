@@ -1,32 +1,11 @@
+import { setServers } from 'node:dns/promises';
 import mongoose from 'mongoose';
+import { databaseConfig } from './env.js';
 
-/**
- * Connect to MongoDB database (Atlas or local fallback)
- */
-export const connectDB = async () => {
-  const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/yasha_storefront';
-  const dbName = process.env.MONGODB_DB_NAME || 'yasha_storefront';
-
-  try {
-    const conn = await mongoose.connect(uri, {
-      dbName,
-      autoIndex: true,
-      serverSelectionTimeoutMS: 8000,
-    });
-
-    console.log(`🌿 MongoDB Connected: ${conn.connection.host}/${conn.connection.name}`);
-    return conn;
-  } catch (error) {
-    console.error(`❌ MongoDB Connection Error: ${error.message}`);
-    // If Atlas connection fails (e.g. offline/network), provide clear feedback
-    throw error;
+export async function connectDB({autoIndex=process.env.NODE_ENV!=='production',autoCreate=true}={}) {
+  const { uri, dbName } = databaseConfig();
+  if(process.env.NODE_ENV!=='test' && process.env.MONGODB_DNS_SERVERS){
+    setServers(process.env.MONGODB_DNS_SERVERS.split(',').map(value=>value.trim()));
   }
-};
-
-mongoose.connection.on('disconnected', () => {
-  console.warn('⚠️  MongoDB connection lost. Reconnecting...');
-});
-
-mongoose.connection.on('error', (err) => {
-  console.error('❌ MongoDB event error:', err);
-});
+  return mongoose.connect(uri, { dbName, autoIndex, autoCreate, serverSelectionTimeoutMS: 8000 });
+}

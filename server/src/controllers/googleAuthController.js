@@ -77,8 +77,7 @@ export const googleAuth = async (req, res, next) => {
         audience: GOOGLE_CLIENT_ID,
       });
       payload = ticket.getPayload();
-    } catch (verifyErr) {
-      console.error('Google token verification failed:', verifyErr.message);
+    } catch {
       return res.status(401).json({
         success: false,
         error: 'InvalidGoogleToken',

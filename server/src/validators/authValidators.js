@@ -95,9 +95,12 @@ export const validateBody = (schema) => (req, res, next) => {
       return res.status(400).json({
         success: false,
         error: 'Validation Error',
+        message: 'Request validation failed',
         messages,
       });
     }
     next(error);
   }
 };
+
+export const googleCredentialSchema = z.object({ credential: z.string().min(1).max(16384) });

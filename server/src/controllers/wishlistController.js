@@ -1,117 +1,31 @@
+import { z } from 'zod';
 import Wishlist from '../models/Wishlist.js';
-import Product from '../models/Product.js';
-
-/**
- * @desc Get user's saved wishlist items
- * @route GET /api/wishlist/:userIdentifier
- */
-export const getWishlist = async (req, res, next) => {
-  try {
-    const { userIdentifier } = req.params;
-
-    let wishlist = await Wishlist.findOne({ userIdentifier });
-
-    if (!wishlist) {
-      wishlist = await Wishlist.create({
-        userIdentifier,
-        productIds: [],
-      });
-    }
-
-    // Populate full product details for the saved ids
-    const products = await Product.find({
-      id: { $in: wishlist.productIds },
-    });
-
-    res.json({
-      success: true,
-      userIdentifier,
-      productIds: wishlist.productIds,
-      items: products,
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
-/**
- * @desc Toggle a product in/out of user's wishlist
- * @route POST /api/wishlist/:userIdentifier/toggle
- */
-export const toggleWishlistItem = async (req, res, next) => {
-  try {
-    const { userIdentifier } = req.params;
-    const { productId } = req.body;
-
-    if (!productId) {
-      return res.status(400).json({
-        success: false,
-        message: 'productId is required',
-      });
-    }
-
-    let wishlist = await Wishlist.findOne({ userIdentifier });
-
-    if (!wishlist) {
-      wishlist = new Wishlist({
-        userIdentifier,
-        productIds: [productId],
-      });
-      await wishlist.save();
-
-      return res.json({
-        success: true,
-        action: 'added',
-        productIds: wishlist.productIds,
-      });
-    }
-
-    const exists = wishlist.productIds.includes(productId);
-    if (exists) {
-      wishlist.productIds = wishlist.productIds.filter((id) => id !== productId);
-    } else {
-      wishlist.productIds.push(productId);
-    }
-
-    await wishlist.save();
-
-    res.json({
-      success: true,
-      action: exists ? 'removed' : 'added',
-      productIds: wishlist.productIds,
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
-/**
- * @desc Sync whole wishlist from local state
- * @route PUT /api/wishlist/:userIdentifier
- */
-export const syncWishlist = async (req, res, next) => {
-  try {
-    const { userIdentifier } = req.params;
-    const { productIds } = req.body;
-
-    if (!Array.isArray(productIds)) {
-      return res.status(400).json({
-        success: false,
-        message: 'productIds must be an array of strings',
-      });
-    }
-
-    const wishlist = await Wishlist.findOneAndUpdate(
-      { userIdentifier },
-      { productIds },
-      { upsert: true, new: true }
-    );
-
-    res.json({
-      success: true,
-      productIds: wishlist.productIds,
-    });
-  } catch (error) {
-    next(error);
-  }
-};
+import { validWishlist } from '../services/shopping.js';
+const handle=fn=>async(req,res,next)=>{try{await fn(req,res);}catch(e){if(e.name==='ZodError'){e.status=400;e.message='Invalid wishlist input';}next(e);}};
+async function ensure(filter){try{return await Wishlist.findOneAndUpdate(filter,{$setOnInsert:{productIds:[]}},{upsert:true,new:true});}catch(e){if(e.code===11000)return Wishlist.findOne(filter);throw e;}}
+const owner=req=>({userIdentifier:req.user._id.toString()});
+export const getWishlist=handle(async(req,res)=>{
+ const list=await Wishlist.findOne(owner(req));const ids=await validWishlist(list?.productIds||[]);
+ res.json({success:true,productIds:ids});
+});
+export const toggleWishlistItem=handle(async(req,res)=>{
+ const {productId,action}=z.object({productId:z.string().min(1).max(200),action:z.enum(['add','remove']).optional()}).strict().parse(req.body);
+ const ids=await validWishlist([productId]);
+ // Removing an unavailable item is still allowed.
+ const list=await ensure(owner(req));
+ const exists=action ? action==='remove' : list.productIds.includes(productId);
+ if(!exists&&!ids.length)return res.status(404).json({success:false,message:'Product no longer available'});
+ const filter=exists?owner(req):{...owner(req),$or:[{productIds:productId},{$expr:{$lt:[{$size:'$productIds'},200]}}]};
+ const updated=await Wishlist.findOneAndUpdate(filter,exists?{$pull:{productIds:productId}}:{$addToSet:{productIds:productId}},{new:true});
+ if(!updated)return res.status(409).json({success:false,message:'Wishlist limit reached (200 products)'});
+ res.json({success:true,productIds:await validWishlist(updated.productIds)});
+});
+export const syncWishlist=handle(async(req,res)=>{
+ const body=z.object({productIds:z.array(z.string()).max(200),merge:z.boolean().optional()}).strict().parse(req.body);
+ const ids=await validWishlist(body.productIds);
+ await ensure(owner(req));
+ const filter=body.merge?{...owner(req),$expr:{$lte:[{$size:{$setUnion:['$productIds',{$literal:ids}]}},200]}}:owner(req);
+ const list=await Wishlist.findOneAndUpdate(filter,body.merge?{$addToSet:{productIds:{$each:ids}}}:{$set:{productIds:ids}},{new:true});
+ if(!list)return res.status(409).json({success:false,message:'Wishlist limit reached (200 products)'});
+ res.json({success:true,productIds:await validWishlist(list.productIds)});
+});

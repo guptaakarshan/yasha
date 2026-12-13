@@ -1,3 +1,4 @@
+import { configureSession, apiFetch } from '../services/client';
 import { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import {
   loginUser,
@@ -25,6 +26,7 @@ export function AuthProvider({ children }) {
 
   // Reference to prevent duplicate concurrent refresh requests
   const refreshPromiseRef = useRef(null);
+  const sessionVersion = useRef(0);
 
   /**
    * Internal silent refresh function
@@ -34,9 +36,11 @@ export function AuthProvider({ children }) {
       return refreshPromiseRef.current;
     }
 
+    const version = sessionVersion.current;
     refreshPromiseRef.current = (async () => {
       try {
         const data = await refreshSession();
+        if (version !== sessionVersion.current) return null;
         if (data && data.accessToken) {
           setAccessToken(data.accessToken);
           setUser(data.user);
@@ -46,7 +50,8 @@ export function AuthProvider({ children }) {
           setUser(null);
           return null;
         }
-      } catch (err) {
+      } catch {
+        if (version !== sessionVersion.current) return null;
         setAccessToken(null);
         setUser(null);
         return null;
@@ -89,49 +94,18 @@ export function AuthProvider({ children }) {
   /**
    * Authenticated Fetch: automatically injects access token & handles 401 refresh retry
    */
-  const authFetch = useCallback(
-    async (url, options = {}) => {
-      let token = accessToken;
-
-      // If token missing but user is supposed to be logged in, attempt refresh
-      if (!token && user) {
-        token = await executeRefresh();
-      }
-
-      const headers = new Headers(options.headers || {});
-      if (token) {
-        headers.set('Authorization', `Bearer ${token}`);
-      }
-
-      let res = await fetch(url, {
-        ...options,
-        headers,
-        credentials: 'include',
-      });
-
-      // If 401 Unauthorized, perform a single silent token refresh and retry
-      if (res.status === 401 && !options._retry) {
-        const newToken = await executeRefresh();
-        if (newToken) {
-          headers.set('Authorization', `Bearer ${newToken}`);
-          res = await fetch(url, {
-            ...options,
-            headers,
-            credentials: 'include',
-            _retry: true, // Prevent infinite loops
-          });
-        }
-      }
-
-      return res;
-    },
-    [accessToken, user, executeRefresh]
-  );
+  useEffect(() => {
+    configureSession({ getToken: () => accessToken, getScope: () => sessionVersion.current, refresh: executeRefresh });
+    return () => configureSession({ getToken: () => null, refresh: async () => null });
+  }, [accessToken, executeRefresh]);
+  const authFetch = apiFetch;
 
   /**
    * Login handler
    */
   const login = async (email, password) => {
+    sessionVersion.current++;
+    await refreshPromiseRef.current;
     const data = await loginUser({ email, password });
     setAccessToken(data.accessToken);
     setUser(data.user);
@@ -142,6 +116,8 @@ export function AuthProvider({ children }) {
    * Registration handler
    */
   const register = async (name, email, password) => {
+    sessionVersion.current++;
+    await refreshPromiseRef.current;
     const data = await registerUser({ name, email, password });
     setAccessToken(data.accessToken);
     setUser(data.user);
@@ -152,6 +128,8 @@ export function AuthProvider({ children }) {
    * Sign out current session
    */
   const logout = async () => {
+    sessionVersion.current++;
+    await refreshPromiseRef.current;
     await logoutUser();
     setAccessToken(null);
     setUser(null);
@@ -161,6 +139,8 @@ export function AuthProvider({ children }) {
    * Sign out all active sessions
    */
   const logoutAll = async () => {
+    sessionVersion.current++;
+    await refreshPromiseRef.current;
     if (accessToken) {
       await logoutAllDevices(accessToken);
     }
@@ -217,6 +197,8 @@ export function AuthProvider({ children }) {
    * Throws a rich error with err.error === 'LinkRequired' if email collision detected.
    */
   const loginWithGoogle = async (credential) => {
+    sessionVersion.current++;
+    await refreshPromiseRef.current;
     const data = await googleSignIn(credential);
     setAccessToken(data.accessToken);
     setUser(data.user);

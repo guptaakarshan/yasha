@@ -102,10 +102,12 @@ export async function sendVerificationEmail({ to, name, token }) {
     bodyContent,
   });
 
+  if (!client && process.env.NODE_ENV === 'production') throw new Error('Email delivery is not configured');
+  if (!client && process.env.NODE_ENV === 'test') return { success: false, preview: true };
   if (!client) {
     console.log(`\n📬 [Resend Preview] Email Verification Link for ${to}:`);
     console.log(`👉 Link: ${verifyUrl}\n`);
-    return { success: true, preview: true, url: verifyUrl };
+    return { success: true, preview: true, ...(process.env.NODE_ENV === 'development' ? { url: verifyUrl } : {}) };
   }
 
   try {
@@ -117,17 +119,16 @@ export async function sendVerificationEmail({ to, name, token }) {
     });
 
     if (result.error) {
-      console.error(`\n❌ [Resend Error] ${result.error.message} (code: ${result.error.name})`);
-      console.log(`📬 [Fallback Link for Testing]: ${verifyUrl}\n`);
-      return { success: false, error: result.error, url: verifyUrl };
+    console.error('Email delivery failed');
+      if (process.env.NODE_ENV === 'development') console.log(`📬 [Fallback Link for Testing]: ${verifyUrl}\n`);
+      return { success: false, error: result.error, ...(process.env.NODE_ENV === 'development' ? { url: verifyUrl } : {}) };
     }
 
-    console.log(`\n✅ [Resend Success] Verification email sent to ${to} (ID: ${result.data?.id})\n`);
     return { success: true, data: result.data };
   } catch (err) {
-    console.error('❌ [Resend Exception] Failed to send verification email:', err);
-    console.log(`📬 [Fallback Link for Testing]: ${verifyUrl}\n`);
-    return { success: false, error: err, url: verifyUrl };
+    console.error('Email delivery failed');
+      if (process.env.NODE_ENV === 'development') console.log(`📬 [Fallback Link for Testing]: ${verifyUrl}\n`);
+    return { success: false, error: err, ...(process.env.NODE_ENV === 'development' ? { url: verifyUrl } : {}) };
   }
 }
 
@@ -165,10 +166,12 @@ export async function sendPasswordResetEmail({ to, name, token }) {
     bodyContent,
   });
 
+  if (!client && process.env.NODE_ENV === 'production') throw new Error('Email delivery is not configured');
+  if (!client && process.env.NODE_ENV === 'test') return { success: false, preview: true };
   if (!client) {
     console.log(`\n📬 [Resend Preview] Password Reset Link for ${to}:`);
     console.log(`👉 Link: ${resetUrl}\n`);
-    return { success: true, preview: true, url: resetUrl };
+    return { success: true, preview: true, ...(process.env.NODE_ENV === 'development' ? { url: resetUrl } : {}) };
   }
 
   try {
@@ -180,94 +183,55 @@ export async function sendPasswordResetEmail({ to, name, token }) {
     });
 
     if (result.error) {
-      console.error(`\n❌ [Resend Error] ${result.error.message} (code: ${result.error.name})`);
-      console.log(`📬 [Fallback Reset Link]: ${resetUrl}\n`);
-      return { success: false, error: result.error, url: resetUrl };
+    console.error('Email delivery failed');
+      if (process.env.NODE_ENV === 'development') console.log(`📬 [Fallback Reset Link]: ${resetUrl}\n`);
+      return { success: false, error: result.error, ...(process.env.NODE_ENV === 'development' ? { url: resetUrl } : {}) };
     }
 
-    console.log(`\n✅ [Resend Success] Password reset email sent to ${to} (ID: ${result.data?.id})\n`);
     return { success: true, data: result.data };
   } catch (err) {
-    console.error('❌ [Resend Exception] Failed to send password reset email:', err);
-    console.log(`📬 [Fallback Reset Link]: ${resetUrl}\n`);
-    return { success: false, error: err, url: resetUrl };
+    console.error('Email delivery failed');
+      if (process.env.NODE_ENV === 'development') console.log(`📬 [Fallback Reset Link]: ${resetUrl}\n`);
+    return { success: false, error: err, ...(process.env.NODE_ENV === 'development' ? { url: resetUrl } : {}) };
   }
 }
 
-/**
- * Send order confirmation email
- */
+function escapeHtml(value) {
+  const escaped = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  return String(value).replace(/[&<>"']/g, character => escaped[character]);
+}
+
 export async function sendOrderConfirmationEmail({ to, name, order }) {
   const client = getResendClient();
+  if (!client) return { success: false, preview: true };
 
-  const itemsHtml = (order.items || [])
-    .map(
-      (item) => `
-      <tr>
-        <td style="padding: 10px 0; border-bottom: 1px solid #F4ECE2; color: #4A3B32;">
-          ${item.name} <span style="color: #8C7A70; font-size: 13px;">&times; ${item.qty}</span>
-        </td>
-        <td align="right" style="padding: 10px 0; border-bottom: 1px solid #F4ECE2; font-weight: 600; color: #4E3C33;">
-          ₹${item.price * item.qty}
-        </td>
-      </tr>
-    `
-    )
-    .join('');
+  const { snapshot, orderNumber } = order;
+  const money = paise => 'INR ' + (paise / 100).toFixed(2);
+  const link = new URL('/orders/' + encodeURIComponent(orderNumber), getClientUrl());
+  const address = snapshot.shippingAddress;
+  const items = snapshot.items.map(item =>
+    '<li>' + escapeHtml(item.name) + ' (' + escapeHtml(item.variantName) + ') &times; ' +
+      item.qty + ' &mdash; ' + money(item.subtotalPaise) + '</li>').join('');
+  const destination = [address.fullName, address.addressLine1, address.addressLine2,
+    address.city, address.state, address.pinCode, address.country].filter(Boolean).map(escapeHtml).join(', ');
+  const title = 'Order confirmation ' + orderNumber;
+  const bodyContent = [
+    '<h2>Thank you for your order</h2>',
+    '<p>Dear ' + escapeHtml(name) + ', we received order <strong>' + escapeHtml(orderNumber) + '</strong>.</p>',
+    '<ul>' + items + '</ul>',
+    '<p><strong>Amount due on delivery: ' + money(snapshot.totals.totalPaise) + '</strong></p>',
+    '<p>Delivery to: ' + destination + '</p>',
+    '<p><a href="' + escapeHtml(link.href) + '">View your order</a></p>',
+    order.user ? '<p>Sign in with the account used at checkout.</p>' : '<p>Open the link in the browser used at checkout.</p>',
+  ].join('');
+  const result = await client.emails.send({
+    from: getFromEmail(), to: [to], subject: title,
+    html: wrapEmailTemplate({ title, preheader: title, bodyContent }),
+  }, { idempotencyKey: 'confirmation/' + orderNumber, signal: AbortSignal.timeout(8000) });
 
-  const bodyContent = `
-    <h2 style="font-family: Georgia, serif; font-size: 22px; color: #4E3C33; margin: 0 0 12px 0; font-weight: normal;">
-      Thank You for Your Order!
-    </h2>
-    <p style="margin: 0 0 20px 0; color: #5D4336;">
-      Dear ${name || 'Customer'}, we have received your order <strong style="color: #A6634B;">#${order.orderNumber}</strong>. Our kitchen is carefully packing your fresh artisanal goods.
-    </p>
-
-    <table width="100%" cellspacing="0" cellpadding="0" style="margin: 18px 0; font-size: 14px;">
-      ${itemsHtml}
-      <tr>
-        <td style="padding: 14px 0 0 0; font-size: 15px; font-weight: bold; color: #4E3C33;">Total Paid</td>
-        <td align="right" style="padding: 14px 0 0 0; font-size: 16px; font-weight: bold; color: #A6634B;">₹${order.pricing?.total}</td>
-      </tr>
-    </table>
-
-    <div style="background-color: #FAF7F2; border: 1px solid #ECDDCF; border-radius: 8px; padding: 14px 18px; margin-top: 20px; font-size: 13px;">
-      <strong style="color: #4E3C33;">Delivery to:</strong><br>
-      ${order.customer?.name || name}<br>
-      ${order.customer?.address || ''}<br>
-      ${order.customer?.city || ''} ${order.customer?.pincode ? '— ' + order.customer.pincode : ''}
-    </div>
-  `;
-
-  const html = wrapEmailTemplate({
-    title: `Order Confirmation #${order.orderNumber}`,
-    preheader: `We've received your order #${order.orderNumber}!`,
-    bodyContent,
-  });
-
-  if (!client) {
-    console.log(`\n📬 [Resend Preview] Order Confirmation #${order.orderNumber} for ${to}: Total ₹${order.pricing?.total}`);
-    return { success: true, preview: true };
+  if (result.error) {
+    console.error('Order confirmation email provider rejected delivery');
+    return { success: false };
   }
-
-  try {
-    const result = await client.emails.send({
-      from: getFromEmail(),
-      to: [to],
-      subject: `Order Confirmed: #${order.orderNumber} — Yasha Naturals`,
-      html,
-    });
-
-    if (result.error) {
-      console.error(`\n❌ [Resend Error] Order confirmation failed: ${result.error.message}`);
-      return { success: false, error: result.error };
-    }
-
-    console.log(`\n✅ [Resend Success] Order confirmation sent to ${to} (ID: ${result.data?.id})\n`);
-    return { success: true, data: result.data };
-  } catch (err) {
-    console.error('❌ [Resend Error] Failed to send order confirmation email:', err);
-    return { success: false, error: err };
-  }
+  return { success: true };
 }
-

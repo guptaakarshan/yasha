@@ -1,6 +1,7 @@
-import { ALL_PRODUCTS, ProductCard } from './AllProductsPage';
+import { ProductCard } from './AllProductsPage';
 
 export default function WishlistPage({
+  products = [],
   wishlistIds = [],
   onToggleWishlist,
   addToCart,
@@ -8,13 +9,15 @@ export default function WishlistPage({
   onExploreProducts,
   onSelectProduct,
 }) {
-  const likedProducts = ALL_PRODUCTS.filter((product) =>
+  const likedProducts = products.filter((product) =>
     wishlistIds.includes(product.id)
   );
 
   const handleAddAllToCart = () => {
     if (likedProducts.length === 0) return;
-    likedProducts.forEach((p) => addToCart(p));
+    const singleVariants = likedProducts.filter(p=>p.variants?.length===1);
+    singleVariants.forEach(p=>addToCart(p));
+    const needsSelection=likedProducts.find(p=>p.variants?.length>1); if(needsSelection)onSelectProduct(needsSelection);
   };
 
   return (

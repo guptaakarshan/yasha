@@ -1,5 +1,9 @@
 import mongoose from 'mongoose';
 
+export const placementIndexFilter = {
+  placementScope: { $type: 'string' }, idempotencyKey: { $type: 'string' },
+};
+
 const orderItemSchema = new mongoose.Schema(
   {
     productId: { type: String, required: true },
@@ -69,9 +73,27 @@ const orderSchema = new mongoose.Schema(
     },
     paymentStatus: {
       type: String,
-      enum: ['pending', 'paid', 'failed'],
+      enum: ['pending', 'paid', 'failed', 'cancelled'],
       default: 'pending',
     },
+    // Legacy pricing remains in rupees for existing history consumers.
+    snapshot: { type: mongoose.Schema.Types.Mixed, immutable: true },
+    quoteId: { type: String, immutable: true },
+    placementScope: { type: String, immutable: true, select: false },
+    idempotencyKey: { type: String, immutable: true, select: false },
+    guestAccessHash: { type: String, immutable: true, select: false },
+    guestAccessExpiresAt: { type: Date, immutable: true, select: false },
+    orderStatus: { type: String, enum: ['confirmed', 'completed', 'cancelled'] },
+    fulfillmentStatus: { type: String, enum: ['unfulfilled', 'processing', 'shipped', 'delivered', 'cancelled'] },
+    statusHistory: [{
+      _id: false, at: Date, actor: mongoose.Schema.Types.ObjectId,
+      orderStatus: String, fulfillmentStatus: String, paymentStatus: String, event: String,
+    }],
+    inventoryRestoredAt: Date,
+    collectionVerification: { reference: String, verifiedAt: Date, verifiedBy: mongoose.Schema.Types.ObjectId },
+    confirmationEmailStatus: { type: String, enum: ['pending', 'sent', 'failed', 'unconfigured'] },
+    confirmationEmailLeaseUntil: { type: Date, select: false },
+    cartCleared: Boolean,
     notes: {
       type: String,
       default: '',
@@ -81,6 +103,26 @@ const orderSchema = new mongoose.Schema(
     timestamps: true,
   }
 );
+
+orderSchema.index({ quoteId: 1 }, { unique: true, sparse: true });
+orderSchema.index({ placementScope: 1, idempotencyKey: 1 }, {
+  unique: true, partialFilterExpression: placementIndexFilter,
+});
+
+function isSnapshotPath(path) {
+  return path === 'snapshot' || path.startsWith('snapshot.');
+}
+orderSchema.pre('save', function () {
+  if (!this.isNew && this.isModified('snapshot')) throw new Error('Order snapshot is immutable');
+});
+orderSchema.pre(['updateOne', 'updateMany', 'findOneAndUpdate', 'replaceOne', 'findOneAndReplace'], function () {
+  const update = this.getUpdate() || {};
+  if (Array.isArray(update) || /replace/i.test(this.op) || Object.entries(update).some(([key, value]) =>
+    isSnapshotPath(key) || (key.startsWith('$') && Object.entries(value || {}).some(([path, target]) =>
+      isSnapshotPath(path) || (key === '$rename' && typeof target === 'string' && isSnapshotPath(target)))))) {
+    throw new Error('Order snapshot is immutable');
+  }
+});
 
 const Order = mongoose.model('Order', orderSchema);
 export default Order;

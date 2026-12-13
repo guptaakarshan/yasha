@@ -193,11 +193,7 @@ export const refreshToken = async (req, res, next) => {
   try {
     const rawToken = req.cookies[COOKIE_NAME];
     if (!rawToken) {
-      return res.status(401).json({
-        success: false,
-        error: 'NoRefreshToken',
-        message: 'Refresh token cookie missing or expired. Please sign in.',
-      });
+      return res.status(204).end();
     }
 
     const incomingHash = hashToken(rawToken);
@@ -261,8 +257,13 @@ export const refreshToken = async (req, res, next) => {
     const newRawToken = generateSecureToken(48);
     const newHash = hashToken(newRawToken);
 
-    session.replacedByTokenHash = newHash;
-    await session.save();
+    const consumed = await RefreshSession.findOneAndUpdate(
+      { _id: session._id, isRevoked: false, replacedByTokenHash: null },
+      { $set: { isRevoked: true, replacedByTokenHash: newHash } }
+    );
+    if (!consumed) {
+      return res.status(409).json({ success: false, error: 'RefreshConflict', message: 'Session was already refreshed. Please retry.' });
+    }
 
     // 3. Create successor session in the same family
     const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);

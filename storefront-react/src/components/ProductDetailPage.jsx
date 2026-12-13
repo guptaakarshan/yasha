@@ -1,200 +1,70 @@
+import { apiFetch, readJson } from '../services/client';
 import { useState, useMemo, useEffect } from 'react';
-import { ALL_PRODUCTS, ProductCard } from './AllProductsPage';
+import { ProductCard } from './AllProductsPage';
 
 export default function ProductDetailPage({
   product,
+  products: _products = [],
   onBackToHome,
   onBackToCatalog,
   onSelectProduct,
   isWishlisted,
+  wishlist = [],
   onToggleWishlist,
   addToCart,
 }) {
   // If no product is provided, fallback to first item (Turmeric / Garam Masala)
-  const currentProduct = product || ALL_PRODUCTS[1] || ALL_PRODUCTS[0];
+  const currentProduct = product;
 
   // Gallery images logic
-  const galleryImages = useMemo(() => {
-    const mainImg = currentProduct.image;
-    // Contextual secondary photos from existing high-res asset bank
-    const imgHarvest =
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBxLAOTTjmhBa06d1BqsxPYyogAwbDhkrY55mVnQwyHNiwYkPB0DR6iq1JGI1UF95SnGXSXXbjX054ez3U31iXWti8SBhGQ5trpOGGiphVPBCOWsi2LncOpqa3YC5pFz_iOKIP6wjD2gg5X8Jans7DVmNIprLoSa-15op5JMH6GUmf1Cj77x7gkfpcA3nLCkyvYbH3bj61olXszQVcTb8Q5RU6lOJgL7mqQh29hTeFiSgpYP4CLuxab';
-    const imgCrush =
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuAwGVZkQqh6a76cJpbBl8kwy0SGnfcQuUID7iHmI33xoBdWEcBlgK_vOARq_2BRqYAnj-RaCSW5N5j1brxD4G_h_yoIX7xRzuF625GMk2yR0hyKdgAreAqnJ4Kl8HLXyFdoqVi5QNpQ8T2kA73M_9eD5tqnVTHSJpzf3kbB_93Tdg4n_MJp5D-_TjRglPo-CBpQHHpUzgHrzWboUfy7ukZfc5aubxhiHNXnrxGbmzyfvupuYK1tr-HR';
-    const imgCulinary =
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuDShuENREWs3FTnIa3qB08-JGrqul3yWoJzQ-_fxWySlsI7C2PM3_u6LtrNrTEmeTW2PJhT-xRpIsKSuLQjaZjgbDvX58CwILGdhdTHISR8UZo1bfERrc92Ri0V8WVhJdTWdv8RzNJbIgvIrP0KX2-ZDtt5SFToXGNHd2pKZXdUsGM1tf7rv9QvjGj6dYF8WJJATgvgt8oTZMZfMjiNxovq_7COveOSmzYmz8qzvy83L7HVutoC4P7S1wl0PWa280-sgg';
-
-    return [
-      { id: 'overview', label: 'OVERVIEW', src: mainImg },
-      { id: 'rhizomes', label: 'RAW HARVEST', src: imgHarvest },
-      { id: 'granite', label: 'STONE CRUSH', src: imgCrush },
-      { id: 'latte', label: 'CULINARY USE', src: imgCulinary },
-    ];
-  }, [currentProduct]);
-
   const [activeImgIndex, setActiveImgIndex] = useState(0);
 
   // Variant selector logic
-  const variants = useMemo(() => {
-    const basePrice = currentProduct.price || 240;
-    const cat = currentProduct.category;
+  const variants = useMemo(() => (currentProduct.variants || []).filter(v => v.variantId && v.sku).map(v => ({
+    ...v, id: v.variantId, price: v.sellingPricePaise / 100, originalPrice: v.mrpPaise / 100,
+  })), [currentProduct]);
 
-    if (cat === 'Spices') {
-      return [
-        {
-          id: 'v1',
-          name: '100g Glass Jar',
-          price: Math.round(basePrice * 0.85),
-          originalPrice: Math.round(basePrice * 0.85 * 1.18),
-          tag: '',
-        },
-        {
-          id: 'v2',
-          name: '200g Eco Tin',
-          price: basePrice,
-          originalPrice: Math.round(basePrice * 1.18),
-          tag: 'Most Popular',
-        },
-        {
-          id: 'v3',
-          name: '500g Refill',
-          price: Math.round(basePrice * 2.2),
-          originalPrice: Math.round(basePrice * 2.2 * 1.2),
-          tag: 'Best Value',
-        },
-      ];
-    } else if (cat === 'Millets') {
-      return [
-        {
-          id: 'v1',
-          name: '500g Pack',
-          price: Math.round(basePrice * 0.6),
-          originalPrice: Math.round(basePrice * 0.6 * 1.15),
-          tag: '',
-        },
-        {
-          id: 'v2',
-          name: '1 kg Cloth Bag',
-          price: basePrice,
-          originalPrice: Math.round(basePrice * 1.18),
-          tag: 'Most Popular',
-        },
-        {
-          id: 'v3',
-          name: '2.5 kg Pantry Sack',
-          price: Math.round(basePrice * 2.3),
-          originalPrice: Math.round(basePrice * 2.3 * 1.2),
-          tag: 'Family Pack',
-        },
-      ];
-    } else if (cat === 'Flours') {
-      return [
-        {
-          id: 'v1',
-          name: '1 kg Pouch',
-          price: Math.round(basePrice * 0.65),
-          originalPrice: Math.round(basePrice * 0.65 * 1.15),
-          tag: '',
-        },
-        {
-          id: 'v2',
-          name: '2 kg Pouch',
-          price: basePrice,
-          originalPrice: Math.round(basePrice * 1.18),
-          tag: 'Most Popular',
-        },
-        {
-          id: 'v3',
-          name: '5 kg Chakki Box',
-          price: Math.round(basePrice * 2.35),
-          originalPrice: Math.round(basePrice * 2.35 * 1.2),
-          tag: 'Best Value',
-        },
-      ];
-    } else {
-      // Roasted Namkeen
-      return [
-        {
-          id: 'v1',
-          name: '120g Pouch',
-          price: Math.round(basePrice * 0.7),
-          originalPrice: Math.round(basePrice * 0.7 * 1.15),
-          tag: '',
-        },
-        {
-          id: 'v2',
-          name: '250g Box',
-          price: basePrice,
-          originalPrice: Math.round(basePrice * 1.18),
-          tag: 'Most Popular',
-        },
-        {
-          id: 'v3',
-          name: '500g Party Tin',
-          price: Math.round(basePrice * 1.9),
-          originalPrice: Math.round(basePrice * 1.9 * 1.2),
-          tag: 'Party Pack',
-        },
-      ];
-    }
-  }, [currentProduct]);
-
-  const [selectedVariantId, setSelectedVariantId] = useState(variants[1]?.id || variants[0]?.id);
+  const defaultVariant = variants[1]?.inStock ? variants[1] : variants.find(variant => variant.inStock) || variants[0];
+  const [selectedVariantId, setSelectedVariantId] = useState(defaultVariant?.id);
   const [quantity, setQuantity] = useState(1);
 
   // Reset variant, image index, and quantity whenever product changes
   useEffect(() => {
     setActiveImgIndex(0);
     setQuantity(1);
-    setSelectedVariantId(variants[1]?.id || variants[0]?.id);
-  }, [currentProduct.id, variants]);
+    setSelectedVariantId(defaultVariant?.id);
+  }, [currentProduct.id, defaultVariant]);
 
-  const selectedVariant = variants.find((v) => v.id === selectedVariantId) || variants[0];
+  const selectedVariant = variants.find((v) => v.id === selectedVariantId) || variants[0] || { name: 'Unavailable', price: 0, originalPrice: 0, inStock: false };
+  const galleryImages = selectedVariant.images?.length ? selectedVariant.images : currentProduct.galleryImages?.length ? currentProduct.galleryImages : [{ id: 'main', src: currentProduct.image, alt: currentProduct.name, label: 'Overview' }];
   const unitPrice = selectedVariant.price;
   const originalPrice = selectedVariant.originalPrice;
-  const discountPercent = Math.round(((originalPrice - unitPrice) / originalPrice) * 100);
+  const discountPercent = originalPrice ? Math.round(((originalPrice - unitPrice) / originalPrice) * 100) : 0;
   const totalPrice = unitPrice * quantity;
 
   // Provenance metadata based on category
-  const provenance = useMemo(() => {
-    switch (currentProduct.category) {
-      case 'Millets':
-        return {
-          origin: 'Uttarakhand Terraces',
-          purity: '100% Unpolished Grain',
-          heirloom: 'Indigenous Desi Seed',
-        };
-      case 'Flours':
-        return {
-          origin: 'Deccan Plateau Harvest',
-          purity: 'Zero Bleach, Zero Maida',
-          heirloom: 'Stone Chakki Pounded',
-        };
-      case 'Roasted Namkeen':
-        return {
-          origin: 'Traditional Braj Kitchens',
-          purity: 'Zero Palm Oil & 0% Frying',
-          heirloom: 'Hot Sand Baked Recipe',
-        };
-      default: // Spices
-        return {
-          origin: 'Jaintia Hills, Meghalaya',
-          purity: 'Zero Lead Chromate',
-          heirloom: 'Non-Irradiated Rhizome',
-        };
-    }
-  }, [currentProduct]);
+  const provenance = { origin: '', purity: '', heirloom: '' };
 
   // Similar items from the same category
-  const similarProducts = useMemo(() => {
-    return ALL_PRODUCTS.filter(
-      (p) => p.category === currentProduct.category && p.id !== currentProduct.id
-    ).slice(0, 4);
-  }, [currentProduct]);
+  const [similarProducts,setSimilarProducts] = useState([]);
+  const [relatedError,setRelatedError] = useState('');
+  const [relatedRetry,setRelatedRetry] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    readJsonResult();
+    async function readJsonResult() { try {
+      const result = await readJson(await apiFetch(`/api/products/${encodeURIComponent(currentProduct.slug || currentProduct.id)}/similar`, {signal:controller.signal}));
+      if(!controller.signal.aborted) { setRelatedError(''); setSimilarProducts(result.data.map(p=>({...p,price:p.minimumPricePaise == null ? null : p.minimumPricePaise/100}))); }
+    } catch(error) { if(!controller.signal.aborted) { setSimilarProducts([]); setRelatedError(error.message); } } }
+    return ()=>controller.abort();
+  },[currentProduct.id,currentProduct.slug,relatedRetry]);
 
   const handleAddToCart = () => {
+    if (!selectedVariant.inStock || quantity > selectedVariant.availableStock) return;
     addToCart({
       id: `${currentProduct.id}-${selectedVariant.id}`,
+      productId: currentProduct.id, variantId: selectedVariant.id, sku: selectedVariant.sku,
+      sellingPricePaise: selectedVariant.sellingPricePaise, currency: 'INR',
       name: `${currentProduct.name} (${selectedVariant.name})`,
       price: unitPrice,
       qty: quantity,
@@ -204,6 +74,7 @@ export default function ProductDetailPage({
 
   return (
     <div className="bg-[#FFF9F0] text-[#5D4336] font-body-md antialiased min-h-screen">
+      {relatedError && <p role="alert" className="p-4">Related products: {relatedError} <button onClick={()=>setRelatedRetry(n=>n+1)}>Retry</button></p>}
       {/* ── Breadcrumb Bar ────────────────────────────────────────── */}
       <nav className="w-full bg-[#FFF9F0] border-b border-[#EADBCC]">
         <div className="max-w-[1320px] mx-auto px-6 md:px-12 h-12 flex items-center justify-between text-[13px]">
@@ -275,7 +146,7 @@ export default function ProductDetailPage({
               {/* Main Image */}
               <img
                 src={galleryImages[activeImgIndex]?.src || currentProduct.image}
-                alt={currentProduct.name}
+                alt={(galleryImages[activeImgIndex] || galleryImages[0]).alt || currentProduct.name}
                 className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
               />
             </div>
@@ -286,7 +157,7 @@ export default function ProductDetailPage({
                 const isActive = activeImgIndex === idx;
                 return (
                   <button
-                    key={img.id}
+                    key={img.id || img.src}
                     onClick={() => setActiveImgIndex(idx)}
                     className={`relative rounded-xl overflow-hidden aspect-[4/3] border-2 transition-all cursor-pointer group bg-[#F4ECE2] ${
                       isActive
@@ -361,19 +232,9 @@ export default function ProductDetailPage({
                 {currentProduct.name}
               </h1>
               <div className="font-serif italic text-[18px] md:text-[20px] text-[#8C5844] mt-1">
-                {currentProduct.badge1 ? `(${currentProduct.badge1})` : `(Artisanal Small-Batch Harvest)`}
+                {currentProduct.badge1 ? `(${currentProduct.badge1})` : ''}
               </div>
 
-              {/* Star rating row */}
-              <div className="flex items-center gap-2 mt-2 text-[13px]">
-                <div className="flex text-[#D99178]">
-                  {'★★★★★'.split('').map((s, i) => (
-                    <span key={i}>{s}</span>
-                  ))}
-                </div>
-                <span className="font-semibold text-[#3D2C24]">5.0</span>
-                <span className="text-[#8C7A70]">· 100% Authentic Pantry Batch</span>
-              </div>
             </div>
 
             {/* Pricing Row */}
@@ -417,7 +278,7 @@ export default function ProductDetailPage({
                   return (
                     <button
                       key={v.id}
-                      onClick={() => setSelectedVariantId(v.id)}
+                      onClick={() => { setSelectedVariantId(v.id); setActiveImgIndex(0); setQuantity(1); }}
                       className={`relative p-3 rounded-xl border text-left transition-all cursor-pointer ${
                         isSelected
                           ? 'border-[#8C5844] bg-[#F7EFE6] shadow-2xs ring-1 ring-[#8C5844]'
@@ -455,7 +316,8 @@ export default function ProductDetailPage({
                 </button>
                 <span className="select-none">{quantity}</span>
                 <button
-                  onClick={() => setQuantity((q) => q + 1)}
+                  disabled={quantity >= selectedVariant.availableStock}
+                  onClick={() => setQuantity((q) => Math.min(q + 1, selectedVariant.availableStock || 1))}
                   className="w-6 h-6 flex items-center justify-center text-[#7A6A60] hover:text-[#3D2C24] transition-colors cursor-pointer text-lg font-bold"
                   aria-label="Increase quantity"
                 >
@@ -465,16 +327,17 @@ export default function ProductDetailPage({
 
               {/* Add to Cart button */}
               <button
+                disabled={!selectedVariant.inStock || quantity > selectedVariant.availableStock}
                 onClick={handleAddToCart}
                 className="bg-[#D38B74] hover:bg-[#C07860] active:scale-[0.98] text-white h-12 px-6 rounded-lg font-medium text-[14px] flex-1 flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px]">shopping_bag</span>
-                <span>Add to Cart — ₹{totalPrice}</span>
+                <span>{selectedVariant.inStock ? `Add to Cart ? INR ${totalPrice.toFixed(2)}` : 'Out of stock'}</span>
               </button>
 
               {/* Wishlist Button */}
               <button
-                onClick={onToggleWishlist}
+                onClick={() => onToggleWishlist(currentProduct.id)}
                 className={`w-12 h-12 rounded-lg border border-[#EADBCC] bg-white flex items-center justify-center transition-all cursor-pointer shadow-xs shrink-0 ${
                   isWishlisted
                     ? 'text-terracotta-accent border-terracotta-accent bg-[#F9ECE5]'
@@ -492,24 +355,17 @@ export default function ProductDetailPage({
               </button>
             </div>
 
-            {/* 4-Item Trust Grid (2x2) */}
             <div className="grid grid-cols-2 gap-3 pt-4 border-t border-[#EADBCC] text-[12px] text-[#6E5A4E]">
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[16px] text-[#2C5B3E]">check_circle</span>
-                <span>100% Unadulterated</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[16px] text-terracotta-accent">block</span>
-                <span>Zero Artificial Dyes & Fillers</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[16px] text-terracotta-accent">ac_unit</span>
-                <span>Ground at Ambient Room Temp</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[16px] text-[#2C5B3E]">eco</span>
-                <span>Compostable Inner Sealed Liner</span>
-              </div>
+              {(currentProduct.verifiedInformation || []).map(info => <p key={info}>{info}</p>)}
+            </div>
+            <div className="space-y-3 text-sm">
+              {currentProduct.detailedDescription && <p>{currentProduct.detailedDescription}</p>}
+              {currentProduct.ingredients?.length > 0 && <p>Ingredients: {currentProduct.ingredients.join(', ')}</p>}
+              {currentProduct.allergens?.length > 0 && <p>Allergens: {currentProduct.allergens.join(', ')}</p>}
+              {currentProduct.manufacturer && <p>Manufacturer: {currentProduct.manufacturer}</p>}
+              {currentProduct.storageInstructions && <p>Storage: {currentProduct.storageInstructions}</p>}
+              {currentProduct.shelfLifeDays != null && <p>Shelf life: {currentProduct.shelfLifeDays} days</p>}
+              {currentProduct.nutrition && <div><p>Nutrition: {currentProduct.nutrition.basis}</p>{currentProduct.nutrition.entries.map(entry => <p key={entry.name}>{entry.name}: {entry.amount} {entry.unit}</p>)}</div>}
             </div>
 
           </div>
@@ -548,8 +404,8 @@ export default function ProductDetailPage({
               <ProductCard
                 key={simProd.id}
                 product={simProd}
-                isWishlisted={false}
-                onToggleWishlist={onToggleWishlist}
+                isWishlisted={wishlist.includes(simProd.id)}
+                onToggleWishlist={() => onToggleWishlist(simProd.id)}
                 onAddToCart={() => addToCart(simProd)}
                 onSelectProduct={() => onSelectProduct(simProd)}
               />

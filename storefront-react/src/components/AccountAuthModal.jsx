@@ -1,3 +1,4 @@
+import { readJson } from '../services/client';
 import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 
@@ -8,7 +9,6 @@ export default function AccountAuthModal({ isOpen, onClose, resetToken: initialR
   const {
     user,
     isAuthenticated,
-    isAdmin,
     login,
     register,
     loginWithGoogle,
@@ -61,7 +61,7 @@ export default function AccountAuthModal({ isOpen, onClose, resetToken: initialR
   const [myOrders, setMyOrders] = useState([]);
   const [loadingOrders, setLoadingOrders] = useState(false);
 
-  // Hidden containers where Google renders its real button (avoids FedCM / prompt() restrictions)
+  // Google renders the interactive button into these containers.
   const googleSignInBtnRef = useRef(null);
   const googleLinkBtnRef = useRef(null);
 
@@ -81,12 +81,13 @@ export default function AccountAuthModal({ isOpen, onClose, resetToken: initialR
       return;
     }
     resetMessages();
-    setIsSubmitting(true);
 
     window.google.accounts.id.initialize({
       client_id: clientId,
       ux_mode: 'popup',
       callback: async (response) => {
+        if (!response.credential) return;
+        setIsSubmitting(true);
         try {
           await loginWithGoogle(response.credential);
           setSuccessMsg('Signed in with Google!');
@@ -109,22 +110,11 @@ export default function AccountAuthModal({ isOpen, onClose, resetToken: initialR
       },
     });
 
-    // Render Google's real button into hidden div and auto-click it
     if (googleSignInBtnRef.current) {
-      googleSignInBtnRef.current.innerHTML = '';
+      googleSignInBtnRef.current.replaceChildren();
       window.google.accounts.id.renderButton(googleSignInBtnRef.current, {
-        type: 'standard',
-        theme: 'outline',
-        size: 'large',
+        type: 'standard', theme: 'outline', size: 'large',
       });
-      // Small delay so the iframe button is ready in the DOM
-      setTimeout(() => {
-        const btn = googleSignInBtnRef.current?.querySelector('div[role="button"]');
-        if (btn) btn.click();
-        else setIsSubmitting(false);
-      }, 150);
-    } else {
-      setIsSubmitting(false);
     }
   };
 
@@ -138,12 +128,13 @@ export default function AccountAuthModal({ isOpen, onClose, resetToken: initialR
       return;
     }
     resetMessages();
-    setIsSubmitting(true);
 
     window.google.accounts.id.initialize({
       client_id: clientId,
       ux_mode: 'popup',
       callback: async (response) => {
+        if (!response.credential) return;
+        setIsSubmitting(true);
         try {
           await linkGoogle(response.credential);
           setSuccessMsg('Google account linked successfully!');
@@ -156,19 +147,10 @@ export default function AccountAuthModal({ isOpen, onClose, resetToken: initialR
     });
 
     if (googleLinkBtnRef.current) {
-      googleLinkBtnRef.current.innerHTML = '';
+      googleLinkBtnRef.current.replaceChildren();
       window.google.accounts.id.renderButton(googleLinkBtnRef.current, {
-        type: 'standard',
-        theme: 'outline',
-        size: 'large',
+        type: 'standard', theme: 'outline', size: 'large',
       });
-      setTimeout(() => {
-        const btn = googleLinkBtnRef.current?.querySelector('div[role="button"]');
-        if (btn) btn.click();
-        else setIsSubmitting(false);
-      }, 150);
-    } else {
-      setIsSubmitting(false);
     }
   };
 
@@ -188,7 +170,7 @@ export default function AccountAuthModal({ isOpen, onClose, resetToken: initialR
           setActiveTab('reset');
           resetMessages();
         }
-      } catch (e) {}
+      } catch {}
     }
   }, [initialResetToken, isOpen]);
 
@@ -342,11 +324,9 @@ export default function AccountAuthModal({ isOpen, onClose, resetToken: initialR
     setLoadingOrders(true);
     try {
       const res = await authFetch('/api/orders/my-orders');
-      if (res.ok) {
-        const data = await res.json();
-        setMyOrders(data.data || []);
-      }
-    } catch (err) {
+      const data = await readJson(res);
+      setMyOrders(data.data || []);
+    } catch {
       setErrorMsg('Failed to load your order history.');
     } finally {
       setLoadingOrders(false);
@@ -545,9 +525,7 @@ export default function AccountAuthModal({ isOpen, onClose, resetToken: initialR
                   </svg>
                   <span>Continue with Google</span>
                 </button>
-
-                {/* Hidden Google renderButton container — required for popup flow */}
-                <div ref={googleSignInBtnRef} className="overflow-hidden w-0 h-0" aria-hidden="true" />
+                <div ref={googleSignInBtnRef} className="flex justify-center empty:hidden mt-2" />
 
                 {/* Bottom Separator & Support */}
                 <div className="pt-4 mt-5 border-t border-[#EFE5DB] text-center text-[12px] text-[#8C7A70]">
@@ -669,9 +647,7 @@ export default function AccountAuthModal({ isOpen, onClose, resetToken: initialR
                   </svg>
                   <span>Continue with Google</span>
                 </button>
-
-                {/* Hidden Google renderButton container */}
-                <div ref={googleSignInBtnRef} className="overflow-hidden w-0 h-0" aria-hidden="true" />
+                <div ref={googleSignInBtnRef} className="flex justify-center empty:hidden mt-2" />
 
                 {/* Bottom Separator */}
                 <div className="pt-4 mt-5 border-t border-[#EFE5DB] text-center text-[12px] text-[#8C7A70]">
@@ -992,9 +968,7 @@ export default function AccountAuthModal({ isOpen, onClose, resetToken: initialR
                 )}
               </div>
             </div>
-
-            {/* Hidden container for Google renderButton (link flow) */}
-            <div ref={googleLinkBtnRef} className="overflow-hidden w-0 h-0" aria-hidden="true" />
+            <div ref={googleLinkBtnRef} className="flex justify-center empty:hidden mt-2" />
 
             {/* Change Password Dropdown form (only shown when account has a password) */}
             {user.hasPassword && showChangePw && (
@@ -1112,9 +1086,9 @@ export default function AccountAuthModal({ isOpen, onClose, resetToken: initialR
                   </div>
                 ) : (
                   myOrders.map((ord) => (
-                    <div key={ord._id} className="p-3 bg-[#FFFDF9] border border-[#ECDDCF] rounded-xl space-y-1.5 text-[12.5px]">
+                    <div key={ord.orderNumber} className="p-3 bg-[#FFFDF9] border border-[#ECDDCF] rounded-xl space-y-1.5 text-[12.5px]">
                       <div className="flex items-center justify-between font-semibold text-[#4A3B32]">
-                        <span>#{ord.orderNumber}</span>
+                        <a className="underline" href={'/orders/' + encodeURIComponent(ord.orderNumber)}>#{ord.orderNumber}</a>
                         <span className="font-bold text-[#A6634B]">₹{ord.pricing?.total}</span>
                       </div>
                       <div className="flex items-center justify-between text-[11px] text-[#8C7A70]">
@@ -1133,8 +1107,17 @@ export default function AccountAuthModal({ isOpen, onClose, resetToken: initialR
             <div className="pt-3 border-t border-[#EFE5DB] flex flex-col gap-2">
               <button
                 onClick={async () => {
-                  await logout();
-                  onClose();
+                  if (isSubmitting) return;
+                  setIsSubmitting(true);
+                  resetMessages();
+                  try {
+                    await logout();
+                    onClose();
+                  } catch (error) {
+                    setErrorMsg(error.message || 'Sign-out failed. Please retry.');
+                  } finally {
+                    setIsSubmitting(false);
+                  }
                 }}
                 className="w-full border border-[#4E3C33] text-[#4E3C33] hover:bg-[#4E3C33] hover:text-white py-2.5 rounded-lg text-[13px] font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5"
               >
@@ -1144,8 +1127,17 @@ export default function AccountAuthModal({ isOpen, onClose, resetToken: initialR
 
               <button
                 onClick={async () => {
-                  await logoutAll();
-                  onClose();
+                  if (isSubmitting) return;
+                  setIsSubmitting(true);
+                  resetMessages();
+                  try {
+                    await logoutAll();
+                    onClose();
+                  } catch (error) {
+                    setErrorMsg(error.message || 'Sign-out failed. Please retry.');
+                  } finally {
+                    setIsSubmitting(false);
+                  }
                 }}
                 className="w-full text-center text-[11.5px] text-[#8C7A70] hover:text-[#4A3B32] underline py-1 cursor-pointer"
               >

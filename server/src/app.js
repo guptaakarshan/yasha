@@ -28,18 +28,27 @@ app.use(
       // Allow requests with no origin (like mobile apps, curl, tests, Postman)
       if (!origin) return callback(null, true);
       if (
-        allowedOrigins.indexOf(origin) !== -1 ||
-        process.env.NODE_ENV === 'development'
+        allowedOrigins.indexOf(origin) !== -1
       ) {
         return callback(null, true);
       }
-      return callback(new Error('CORS Policy: Origin not allowed'));
+      return callback(Object.assign(new Error('Origin not allowed'), { status: 403 }));
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Idempotency-Key'],
   })
 );
+
+app.use((req, res, next) => {
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
+    const origin = req.headers.origin;
+    if ((origin && !allowedOrigins.includes(origin)) || (!origin && req.headers['sec-fetch-site'] === 'cross-site')) {
+      return res.status(403).json({ success: false, error: 'Forbidden', message: 'Request origin is not allowed' });
+    }
+  }
+  next();
+});
 
 // 3. Cookie Parser Middleware
 app.use(cookieParser());
@@ -56,6 +65,7 @@ if (process.env.NODE_ENV !== 'test') {
 // 6. Root Welcome Route
 app.get('/', (req, res) => {
   res.json({
+    success: true,
     message: 'Welcome to Yasha Naturals Storefront Backend API',
     docs: '/api/health',
     endpoints: {

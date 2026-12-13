@@ -1,3 +1,5 @@
+import { databaseConfig } from '../src/config/env.js';
+databaseConfig();
 import 'dotenv/config';
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -68,6 +70,7 @@ describe('Production-Oriented JWT Authentication & Authorization Tests', () => {
     await PasswordResetToken.deleteMany({});
     await Order.deleteMany({ 'customer.email': { $in: [testCustomer.email, testOtherCustomer.email, testAdmin.email] } });
     await Product.deleteMany({ id: 'test-admin-spice' });
+    await mongoose.connection.dropDatabase();
     await mongoose.connection.close();
   });
 
@@ -377,24 +380,10 @@ describe('Production-Oriented JWT Authentication & Authorization Tests', () => {
     assert.equal(regOther.status, 201);
     otherCustomerToken = regOther.body.accessToken;
 
-    // 2. Other customer creates an order
-    const orderRes = await request(app)
-      .post('/api/orders')
-      .set('Authorization', `Bearer ${otherCustomerToken}`)
-      .send({
-        customer: {
-          name: testOtherCustomer.name,
-          email: testOtherCustomer.email,
-          phone: '+91 99999 11111',
-          address: { street: '1st Cross', city: 'Mysore', state: 'Karnataka', pincode: '570001' },
-        },
-        items: [
-          { productId: 'test-admin-spice', name: 'Admin Special Cardamom', price: 350, qty: 1 },
-        ],
-      });
-
-    assert.equal(orderRes.status, 201);
-    otherOrderId = orderRes.body.data.orderNumber;
+    // Historical order fixture: creation is gated until the order-placement phase.
+    const fixtureUser=await User.findOne({email:testOtherCustomer.email});
+    const order=await Order.create({orderNumber:'AUTH-OWNERSHIP-FIXTURE',user:fixtureUser._id,customer:{name:testOtherCustomer.name,email:testOtherCustomer.email,phone:'9999911111'},items:[{productId:'test-admin-spice',name:'Admin Special Cardamom',price:350,qty:1,subtotal:350}],pricing:{subtotal:350,shippingFee:50,discount:0,total:400}});
+    otherOrderId=order.orderNumber;
 
     // 3. Other customer CAN view their own order
     const viewOwn = await request(app)
@@ -581,5 +570,14 @@ describe('Production-Oriented JWT Authentication & Authorization Tests', () => {
     assert.equal(changeRes.body.user.hasPassword, true);
     assert.equal(changeRes.body.user.googleLinked, true);
   });
+  test('refresh token is consumed at most once under concurrent requests', async () => {
+    const login = await request(app).post('/api/auth/login').send({ email: testOtherCustomer.email, password: testOtherCustomer.password });
+    assert.equal(login.status, 200);
+    const cookie = extractCookie(login.headers['set-cookie']);
+    const responses = await Promise.all(Array.from({ length: 4 }, () => request(app).post('/api/auth/refresh').set('Cookie', cookie)));
+    assert.equal(responses.filter(response => response.status === 200).length, 1);
+    assert.ok(responses.every(response => [200, 403, 409].includes(response.status)));
+  });
+
 });
 

@@ -89,3 +89,13 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Reserve one glyph even when the remote ligature font is delayed or blocked. */
+.material-symbols-outlined {
+  display: inline-block;
+  inline-size: 1em;
+  flex-shrink: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+}
