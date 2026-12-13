@@ -1,0 +1,30 @@
+{
+  "name": "yasha-storefront-server",
+  "version": "1.0.0",
+  "description": "MongoDB backend service for Yasha Naturals artisanal storefront",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "seed": "node src/seeds/seedProducts.js",
+    "create-admin": "node scripts/createAdmin.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.1",
+    "google-auth-library": "^11.3.2",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.10.0",
+    "resend": "^6.35.0",
+    "supertest": "^7.3.1",
+    "zod": "^4.6.7"
+  }
+}

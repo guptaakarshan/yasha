@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+@keyframes tickerSlide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 30s linear infinite;
+}
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 35s linear infinite;
+}
+.animate-ticker-slide {
+  display: flex;
+  width: max-content;
+  animation: tickerSlide 25s linear infinite;
+}
+.marquee-row:hover .marquee-track,
+.ticker-row:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* Smooth scroll reveals */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.scroll-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Soft card and picture micro-interactions */
+.picture-card {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease;
+}
+.picture-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -6px rgba(93, 67, 54, 0.12), 0 4px 12px -2px rgba(217, 145, 120, 0.08);
+}
+
+.interactive-img {
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+  will-change: transform, filter;
+}
+.group:hover .interactive-img {
+  transform: scale(1.06);
+  filter: brightness(1.03) contrast(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .ticker-track {
+    animation: none !important;
+  }
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .picture-card,
+  .interactive-img {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Hide scrollbar for Chrome, Safari, Edge, Firefox */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
