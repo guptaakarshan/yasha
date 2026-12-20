@@ -43,9 +43,11 @@ jobs:
             sleep 1
           done
           exit 1
-      - run: find src scripts -name '*.js' -exec node --check {} +
+      - run: find src scripts e2e -name '*.js' -print0 | xargs -0 -n 1 node --check
       - run: npm test
       - name: Install frontend for browser regression
         run: npm ci --prefix ../storefront-react
       - name: Browser regression
-        run: npm run test:e2e
+        run: |
+          google-chrome --version
+          CHROME_PATH="$(command -v google-chrome)" npm run test:e2e

@@ -620,3 +620,15 @@ Verification results
 - Git whitespace validation passed. An earlier browser run exposed a test selector that matched a cart row during navigation. The browser regression now waits for the intended wishlist card.
 
 The verified workflows are stable enough for the next development phase. Live Google sign-in and Resend inbox delivery still require configured external integrations and were excluded from the isolated run. These are deployment verification items. Phase 7 was not started.
+
+## Phase 6 CI browser regression stabilization
+
+Reviewed GitHub Actions run 49143568938 for commit `8da548e7ca51b75e4ee8c871ed3bc4c0bff0c9ae`. Ubuntu initialized its replica set and passed all 53 backend tests. The browser step sent `Runtime.evaluate` immediately after acknowledging `Page.reload`. A reload acknowledgement does not establish that the replacement document or its execution context is ready. The old DevTools wrapper returned raw responses, including protocol errors without a `result` payload. The wishlist assertion dereferenced that missing payload and concealed the original error. The CI log does not retain that protocol error's exact text.
+
+- Added `server/e2e/cdp.js` to wait for the expected URL, a new top-frame loader, its DOM-ready event, the replacement default execution context, and a React mount. Browser evaluations are bound to that execution context. Only read-only readiness probes may retry a transient context error. Test actions fail immediately on protocol or JavaScript errors and retain the operation name and diagnostic details.
+- Updated `server/e2e/browser.test.js` to use those checks for initial navigation and every reload. Startup verifies Vite's backend proxy and uses Chrome's assigned DevTools port. Variant selection and viewport checks wait for their relevant browser state. The wishlist test still blocks the real endpoint and requires a visible SKU and an enabled checkout button before retrying wishlist loading.
+- Updated `.github/workflows/ci.yml` to report the Chrome version, explicitly locate the Linux Chrome executable, and syntax-check E2E files along with backend code. Database isolation and all existing browser assertions are preserved.
+
+Verified on Windows with Node 22.15.0, Chrome 157.0.8103.51 and a disposable MongoDB 8 replica set. The complete backend suite passed 53 tests and syntax checks. The frontend passed 17 tests, lint with warnings denied, and the production build. The final Chrome regression passed three consecutive runs. A separate Chrome probe held the replacement response to confirm readiness stayed pending, then verified that a missing context produced a labeled protocol error and a thrown script produced a labeled JavaScript error.
+
+The isolated runs reproduced no cart or wishlist application defect. Application code and the development database were untouched. The updated workflow still needs verification on GitHub's Ubuntu runner when these changes are published. No commit, push or Phase 7 work was performed.
