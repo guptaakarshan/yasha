@@ -1,0 +1,3061 @@
+{
+  "source": "https://yashanaturals.com",
+  "extractedAt": "2026-12-22T15:39:07.752Z",
+  "products": [
+    {
+      "id": "woo-117",
+      "slug": "quinoa-chikki-150g",
+      "name": "Quinoa Chikki (150g)",
+      "category": "Roasted Namkeen",
+      "displayCategory": "Healthy Namkeen & Snacks",
+      "shortDescription": "Wholesome crunchy quinoa & jaggery brittle.",
+      "detailedDescription": "Wholesome crunchy quinoa & jaggery brittle.",
+      "desc": "Wholesome crunchy quinoa & jaggery brittle.",
+      "image": "",
+      "galleryImages": [],
+      "size": "150g",
+      "price": 125,
+      "sourceUrl": "https://yashanaturals.com/product/quinoa-chikki-150g/",
+      "sourceCategories": [
+        {
+          "id": 19,
+          "name": "Healthy Namkeen & Snacks",
+          "slug": "namkeen-snacks",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-117",
+          "sku": "YASHA-WOO-117",
+          "name": "150g",
+          "packageSize": 150,
+          "unit": "g",
+          "weightGrams": 150,
+          "sellingPricePaise": 12500,
+          "mrpPaise": 12500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-116",
+      "slug": "chana-jor-minty-250g",
+      "name": "Chana Jor (Minty) (250g)",
+      "category": "Roasted Namkeen",
+      "displayCategory": "Healthy Namkeen & Snacks",
+      "shortDescription": "Refreshing mint-flavoured flattened roasted chana.",
+      "detailedDescription": "Refreshing mint-flavoured flattened roasted chana.",
+      "desc": "Refreshing mint-flavoured flattened roasted chana.",
+      "image": "",
+      "galleryImages": [],
+      "size": "250g",
+      "price": 175,
+      "sourceUrl": "https://yashanaturals.com/product/chana-jor-minty-250g/",
+      "sourceCategories": [
+        {
+          "id": 19,
+          "name": "Healthy Namkeen & Snacks",
+          "slug": "namkeen-snacks",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-116",
+          "sku": "YASHA-WOO-116",
+          "name": "250g",
+          "packageSize": 250,
+          "unit": "g",
+          "weightGrams": 250,
+          "sellingPricePaise": 17500,
+          "mrpPaise": 17500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-115",
+      "slug": "quinoa-seeds-150g",
+      "name": "Quinoa Seeds (150g)",
+      "category": "Roasted Namkeen",
+      "displayCategory": "Healthy Namkeen & Snacks",
+      "shortDescription": "Clean, protein-rich whole quinoa seeds.",
+      "detailedDescription": "Clean, protein-rich whole quinoa seeds.",
+      "desc": "Clean, protein-rich whole quinoa seeds.",
+      "image": "",
+      "galleryImages": [],
+      "size": "150g",
+      "price": 180,
+      "sourceUrl": "https://yashanaturals.com/product/quinoa-seeds-150g/",
+      "sourceCategories": [
+        {
+          "id": 19,
+          "name": "Healthy Namkeen & Snacks",
+          "slug": "namkeen-snacks",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-115",
+          "sku": "YASHA-WOO-115",
+          "name": "150g",
+          "packageSize": 150,
+          "unit": "g",
+          "weightGrams": 150,
+          "sellingPricePaise": 18000,
+          "mrpPaise": 18000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-114",
+      "slug": "chana-cracker-hing-teek-220g",
+      "name": "Chana Cracker (Hing Teek) (220g)",
+      "category": "Roasted Namkeen",
+      "displayCategory": "Healthy Namkeen & Snacks",
+      "shortDescription": "Bold hing & spice flavoured crunchy chana crackers.",
+      "detailedDescription": "Bold hing & spice flavoured crunchy chana crackers.",
+      "desc": "Bold hing & spice flavoured crunchy chana crackers.",
+      "image": "",
+      "galleryImages": [],
+      "size": "220g",
+      "price": 100,
+      "sourceUrl": "https://yashanaturals.com/product/chana-cracker-hing-teek-220g/",
+      "sourceCategories": [
+        {
+          "id": 19,
+          "name": "Healthy Namkeen & Snacks",
+          "slug": "namkeen-snacks",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-114",
+          "sku": "YASHA-WOO-114",
+          "name": "220g",
+          "packageSize": 220,
+          "unit": "g",
+          "weightGrams": 220,
+          "sellingPricePaise": 10000,
+          "mrpPaise": 10000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-113",
+      "slug": "millet-munch-160g",
+      "name": "Millet Munch (160g)",
+      "category": "Roasted Namkeen",
+      "displayCategory": "Healthy Namkeen & Snacks",
+      "shortDescription": "Nutritious millet-based crunchy snack.",
+      "detailedDescription": "Nutritious millet-based crunchy snack.",
+      "desc": "Nutritious millet-based crunchy snack.",
+      "image": "",
+      "galleryImages": [],
+      "size": "160g",
+      "price": 125,
+      "sourceUrl": "https://yashanaturals.com/product/millet-munch-160g/",
+      "sourceCategories": [
+        {
+          "id": 19,
+          "name": "Healthy Namkeen & Snacks",
+          "slug": "namkeen-snacks",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-113",
+          "sku": "YASHA-WOO-113",
+          "name": "160g",
+          "packageSize": 160,
+          "unit": "g",
+          "weightGrams": 160,
+          "sellingPricePaise": 12500,
+          "mrpPaise": 12500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-112",
+      "slug": "roasted-sorghum-flakes-100g",
+      "name": "Roasted Sorghum Flakes (100g)",
+      "category": "Roasted Namkeen",
+      "displayCategory": "Healthy Namkeen & Snacks",
+      "shortDescription": "Crisp, oil-light roasted jowar flakes.",
+      "detailedDescription": "Crisp, oil-light roasted jowar flakes.",
+      "desc": "Crisp, oil-light roasted jowar flakes.",
+      "image": "",
+      "galleryImages": [],
+      "size": "100g",
+      "price": 75,
+      "sourceUrl": "https://yashanaturals.com/product/roasted-sorghum-flakes-100g/",
+      "sourceCategories": [
+        {
+          "id": 19,
+          "name": "Healthy Namkeen & Snacks",
+          "slug": "namkeen-snacks",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-112",
+          "sku": "YASHA-WOO-112",
+          "name": "100g",
+          "packageSize": 100,
+          "unit": "g",
+          "weightGrams": 100,
+          "sellingPricePaise": 7500,
+          "mrpPaise": 7500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-111",
+      "slug": "quinoa-puffs-80g",
+      "name": "Quinoa Puffs (80g)",
+      "category": "Roasted Namkeen",
+      "displayCategory": "Healthy Namkeen & Snacks",
+      "shortDescription": "Airy roasted quinoa puffs for smart snacking.",
+      "detailedDescription": "Airy roasted quinoa puffs for smart snacking.",
+      "desc": "Airy roasted quinoa puffs for smart snacking.",
+      "image": "",
+      "galleryImages": [],
+      "size": "80g",
+      "price": 75,
+      "sourceUrl": "https://yashanaturals.com/product/quinoa-puffs-80g/",
+      "sourceCategories": [
+        {
+          "id": 19,
+          "name": "Healthy Namkeen & Snacks",
+          "slug": "namkeen-snacks",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-111",
+          "sku": "YASHA-WOO-111",
+          "name": "80g",
+          "packageSize": 80,
+          "unit": "g",
+          "weightGrams": 80,
+          "sellingPricePaise": 7500,
+          "mrpPaise": 7500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-110",
+      "slug": "crunchy-munchy-150g",
+      "name": "Crunchy Munchy (150g)",
+      "category": "Roasted Namkeen",
+      "displayCategory": "Healthy Namkeen & Snacks",
+      "shortDescription": "Light, guilt-free roasted grain crunch.",
+      "detailedDescription": "Light, guilt-free roasted grain crunch.",
+      "desc": "Light, guilt-free roasted grain crunch.",
+      "image": "",
+      "galleryImages": [],
+      "size": "150g",
+      "price": 125,
+      "sourceUrl": "https://yashanaturals.com/product/crunchy-munchy-150g/",
+      "sourceCategories": [
+        {
+          "id": 19,
+          "name": "Healthy Namkeen & Snacks",
+          "slug": "namkeen-snacks",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-110",
+          "sku": "YASHA-WOO-110",
+          "name": "150g",
+          "packageSize": 150,
+          "unit": "g",
+          "weightGrams": 150,
+          "sellingPricePaise": 12500,
+          "mrpPaise": 12500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-109",
+      "slug": "all-in-one-namkeen-200g",
+      "name": "All In One Namkeen (200g)",
+      "category": "Roasted Namkeen",
+      "displayCategory": "Healthy Namkeen & Snacks",
+      "shortDescription": "Classic crunchy medley of grains, nuts, and spices.",
+      "detailedDescription": "Classic crunchy medley of grains, nuts, and spices.",
+      "desc": "Classic crunchy medley of grains, nuts, and spices.",
+      "image": "",
+      "galleryImages": [],
+      "size": "200g",
+      "price": 150,
+      "sourceUrl": "https://yashanaturals.com/product/all-in-one-namkeen-200g/",
+      "sourceCategories": [
+        {
+          "id": 19,
+          "name": "Healthy Namkeen & Snacks",
+          "slug": "namkeen-snacks",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-109",
+          "sku": "YASHA-WOO-109",
+          "name": "200g",
+          "packageSize": 200,
+          "unit": "g",
+          "weightGrams": 200,
+          "sellingPricePaise": 15000,
+          "mrpPaise": 15000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-108",
+      "slug": "5-grain-mix-150g",
+      "name": "5 Grain Mix (150g)",
+      "category": "Roasted Namkeen",
+      "displayCategory": "Healthy Namkeen & Snacks",
+      "shortDescription": "Wholesome five-grain roasted tea-time snack.",
+      "detailedDescription": "Wholesome five-grain roasted tea-time snack.",
+      "desc": "Wholesome five-grain roasted tea-time snack.",
+      "image": "",
+      "galleryImages": [],
+      "size": "150g",
+      "price": 125,
+      "sourceUrl": "https://yashanaturals.com/product/5-grain-mix-150g/",
+      "sourceCategories": [
+        {
+          "id": 19,
+          "name": "Healthy Namkeen & Snacks",
+          "slug": "namkeen-snacks",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-108",
+          "sku": "YASHA-WOO-108",
+          "name": "150g",
+          "packageSize": 150,
+          "unit": "g",
+          "weightGrams": 150,
+          "sellingPricePaise": 12500,
+          "mrpPaise": 12500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-107",
+      "slug": "sorghum-jowar-mix-masala-magic-160g",
+      "name": "Sorghum Jowar Mix (Masala Magic) (160g)",
+      "category": "Roasted Namkeen",
+      "displayCategory": "Healthy Namkeen & Snacks",
+      "shortDescription": "Crisp jowar puffs tossed in aromatic masala.",
+      "detailedDescription": "Crisp jowar puffs tossed in aromatic masala.",
+      "desc": "Crisp jowar puffs tossed in aromatic masala.",
+      "image": "",
+      "galleryImages": [],
+      "size": "160g",
+      "price": 125,
+      "sourceUrl": "https://yashanaturals.com/product/sorghum-jowar-mix-masala-magic-160g/",
+      "sourceCategories": [
+        {
+          "id": 19,
+          "name": "Healthy Namkeen & Snacks",
+          "slug": "namkeen-snacks",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-107",
+          "sku": "YASHA-WOO-107",
+          "name": "160g",
+          "packageSize": 160,
+          "unit": "g",
+          "weightGrams": 160,
+          "sellingPricePaise": 12500,
+          "mrpPaise": 12500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-106",
+      "slug": "chana-jor-lime-chilly-250g",
+      "name": "Chana Jor (Lime & Chilly) (250g)",
+      "category": "Roasted Namkeen",
+      "displayCategory": "Healthy Namkeen & Snacks",
+      "shortDescription": "Tangy lime and chilli flattened roasted chana.",
+      "detailedDescription": "Tangy lime and chilli flattened roasted chana.",
+      "desc": "Tangy lime and chilli flattened roasted chana.",
+      "image": "",
+      "galleryImages": [],
+      "size": "250g",
+      "price": 175,
+      "sourceUrl": "https://yashanaturals.com/product/chana-jor-lime-chilly-250g/",
+      "sourceCategories": [
+        {
+          "id": 19,
+          "name": "Healthy Namkeen & Snacks",
+          "slug": "namkeen-snacks",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-106",
+          "sku": "YASHA-WOO-106",
+          "name": "250g",
+          "packageSize": 250,
+          "unit": "g",
+          "weightGrams": 250,
+          "sellingPricePaise": 17500,
+          "mrpPaise": 17500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-105",
+      "slug": "millet-mix-namkeen-160g",
+      "name": "Millet Mix Namkeen (160g)",
+      "category": "Roasted Namkeen",
+      "displayCategory": "Healthy Namkeen & Snacks",
+      "shortDescription": "Crunchy roasted millet snack blend with traditional spices.",
+      "detailedDescription": "Crunchy roasted millet snack blend with traditional spices.",
+      "desc": "Crunchy roasted millet snack blend with traditional spices.",
+      "image": "",
+      "galleryImages": [],
+      "size": "160g",
+      "price": 125,
+      "sourceUrl": "https://yashanaturals.com/product/millet-mix-namkeen-160g/",
+      "sourceCategories": [
+        {
+          "id": 19,
+          "name": "Healthy Namkeen & Snacks",
+          "slug": "namkeen-snacks",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-105",
+          "sku": "YASHA-WOO-105",
+          "name": "160g",
+          "packageSize": 160,
+          "unit": "g",
+          "weightGrams": 160,
+          "sellingPricePaise": 12500,
+          "mrpPaise": 12500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-102",
+      "slug": "multigrain-atta",
+      "name": "Multigrain Atta",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Balanced everyday multigrain atta milled at low RPM.",
+      "detailedDescription": "Balanced everyday multigrain atta milled at low RPM.",
+      "desc": "Balanced everyday multigrain atta milled at low RPM.",
+      "image": "/images/yasha-catalog/8b9a31bc088e8129f7bb26a94667583579f757d57bae156d6656f7fb72b1eabb.png",
+      "galleryImages": [
+        {
+          "id": "253",
+          "label": "YASHA Naturals Multigrain Flour Showcase",
+          "alt": "",
+          "src": "/images/yasha-catalog/8b9a31bc088e8129f7bb26a94667583579f757d57bae156d6656f7fb72b1eabb.png"
+        }
+      ],
+      "size": "1kg / 550g",
+      "price": 65,
+      "sourceUrl": "https://yashanaturals.com/product/multigrain-atta/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-104",
+          "sku": "YASHA-WOO-104",
+          "name": "1kg",
+          "packageSize": 1,
+          "unit": "kg",
+          "weightGrams": 1000,
+          "sellingPricePaise": 12500,
+          "mrpPaise": 12500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/8b9a31bc088e8129f7bb26a94667583579f757d57bae156d6656f7fb72b1eabb.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-103",
+          "sku": "YASHA-WOO-103",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 6500,
+          "mrpPaise": 6500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/8b9a31bc088e8129f7bb26a94667583579f757d57bae156d6656f7fb72b1eabb.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woo-101",
+      "slug": "chana-flour-550g",
+      "name": "Chana Flour (550g)",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Pure desi chana flour.",
+      "detailedDescription": "Pure desi chana flour.",
+      "desc": "Pure desi chana flour.",
+      "image": "/images/yasha-catalog/bd4476f60eeecc840709c39747e2424b67d20d2337f492906a4c90480fbe2962.png",
+      "galleryImages": [
+        {
+          "id": "256",
+          "label": "Yasha Naturals Chana Flour Pouch",
+          "alt": "",
+          "src": "/images/yasha-catalog/bd4476f60eeecc840709c39747e2424b67d20d2337f492906a4c90480fbe2962.png"
+        },
+        {
+          "id": "139",
+          "label": "chana-flour-550g-2-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/f23936d5b3e8b453d7b18aece7f819ad50d9ad9c6b656f79b703117f8a80560c.jpg"
+        }
+      ],
+      "size": "550g",
+      "price": 90,
+      "sourceUrl": "https://yashanaturals.com/product/chana-flour-550g/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-101",
+          "sku": "YASHA-WOO-101",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 9000,
+          "mrpPaise": 9000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-100",
+      "slug": "jau-flour-barley-550g",
+      "name": "Jau Flour (Barley) (550g)",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Wholesome stone-ground barley flour.",
+      "detailedDescription": "Wholesome stone-ground barley flour.",
+      "desc": "Wholesome stone-ground barley flour.",
+      "image": "/images/yasha-catalog/1a5c3584c92245ed1d181434f596eeadf4896999bd0dfd203b932d078ad38a7e.png",
+      "galleryImages": [
+        {
+          "id": "255",
+          "label": "Yasha Naturals Barley Flour Pouch",
+          "alt": "",
+          "src": "/images/yasha-catalog/1a5c3584c92245ed1d181434f596eeadf4896999bd0dfd203b932d078ad38a7e.png"
+        },
+        {
+          "id": "157",
+          "label": "jau-flour-barley-550g-2-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/862855efd76ffea409400ec30e543696134b296a23b21835a9959774a41a2caa.jpg"
+        }
+      ],
+      "size": "550g",
+      "price": 80,
+      "sourceUrl": "https://yashanaturals.com/product/jau-flour-barley-550g/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-100",
+          "sku": "YASHA-WOO-100",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 8000,
+          "mrpPaise": 8000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-99",
+      "slug": "soya-flour-550g",
+      "name": "Soya Flour (550g)",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Protein-packed roasted soybean flour.",
+      "detailedDescription": "Protein-packed roasted soybean flour.",
+      "desc": "Protein-packed roasted soybean flour.",
+      "image": "/images/yasha-catalog/1cb1a9c0afb5dcab44e4612113e21f35e7e353ee3cd36ccb3fcd7f23ebf53c2b.png",
+      "galleryImages": [
+        {
+          "id": "254",
+          "label": "Natural Soya Flour Packaging Display",
+          "alt": "",
+          "src": "/images/yasha-catalog/1cb1a9c0afb5dcab44e4612113e21f35e7e353ee3cd36ccb3fcd7f23ebf53c2b.png"
+        },
+        {
+          "id": "174",
+          "label": "soya-flour-550g-2-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/972a9650243bfe10505ff2c28883a6a56b2650e11cb39abd043479ff55d3aea4.jpg"
+        },
+        {
+          "id": "175",
+          "label": "soya-flour-550g-3-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/b7e5d8626b4aec590be3bf7019e962fd6c351ce3f2940d6f26eae415f0fe68a9.jpg"
+        },
+        {
+          "id": "176",
+          "label": "soya-flour-550g-4-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/8afd70df1709233ae1d59678fc3bf7d04e5820f719cc1a06ee4d3f55d4c7e2aa.jpg"
+        }
+      ],
+      "size": "550g",
+      "price": 100,
+      "sourceUrl": "https://yashanaturals.com/product/soya-flour-550g/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-99",
+          "sku": "YASHA-WOO-99",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 10000,
+          "mrpPaise": 10000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-96",
+      "slug": "rajgira-flour-amaranth",
+      "name": "Rajgira Flour (Amaranth)",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "High-protein amaranth grain flour.",
+      "detailedDescription": "High-protein amaranth grain flour.",
+      "desc": "High-protein amaranth grain flour.",
+      "image": "",
+      "galleryImages": [],
+      "size": "1kg / 550g",
+      "price": 140,
+      "sourceUrl": "https://yashanaturals.com/product/rajgira-flour-amaranth/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-98",
+          "sku": "YASHA-WOO-98",
+          "name": "1kg",
+          "packageSize": 1,
+          "unit": "kg",
+          "weightGrams": 1000,
+          "sellingPricePaise": 28000,
+          "mrpPaise": 28000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        },
+        {
+          "variantId": "woo-97",
+          "sku": "YASHA-WOO-97",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 14000,
+          "mrpPaise": 14000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-95",
+      "slug": "khapli-flour-emmer-wheat-1kg",
+      "name": "Khapli Flour (Emmer Wheat) (1kg)",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Ancient low-GI Khapli emmer wheat atta, gentle on digestion.",
+      "detailedDescription": "Ancient low-GI Khapli emmer wheat atta, gentle on digestion.",
+      "desc": "Ancient low-GI Khapli emmer wheat atta, gentle on digestion.",
+      "image": "/images/yasha-catalog/998a05f0acabb302494d7ad63eb9ddb6c4e8c842e1b415320050d373cb4a06d2.png",
+      "galleryImages": [
+        {
+          "id": "250",
+          "label": "Khapli Emmer Wheat Flour Packaging",
+          "alt": "",
+          "src": "/images/yasha-catalog/998a05f0acabb302494d7ad63eb9ddb6c4e8c842e1b415320050d373cb4a06d2.png"
+        }
+      ],
+      "size": "1kg",
+      "price": 200,
+      "sourceUrl": "https://yashanaturals.com/product/khapli-flour-emmer-wheat-1kg/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-95",
+          "sku": "YASHA-WOO-95",
+          "name": "1kg",
+          "packageSize": 1,
+          "unit": "kg",
+          "weightGrams": 1000,
+          "sellingPricePaise": 20000,
+          "mrpPaise": 20000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-92",
+      "slug": "jau-sattu-barley-sattu",
+      "name": "Jau Sattu (Barley Sattu)",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Roasted barley sattu for digestive wellness.",
+      "detailedDescription": "Roasted barley sattu for digestive wellness.",
+      "desc": "Roasted barley sattu for digestive wellness.",
+      "image": "",
+      "galleryImages": [],
+      "size": "1kg / 550g",
+      "price": 120,
+      "sourceUrl": "https://yashanaturals.com/product/jau-sattu-barley-sattu/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-94",
+          "sku": "YASHA-WOO-94",
+          "name": "1kg",
+          "packageSize": 1,
+          "unit": "kg",
+          "weightGrams": 1000,
+          "sellingPricePaise": 24000,
+          "mrpPaise": 24000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        },
+        {
+          "variantId": "woo-93",
+          "sku": "YASHA-WOO-93",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 12000,
+          "mrpPaise": 12000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-89",
+      "slug": "channa-sattu",
+      "name": "Channa Sattu",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Roasted Bengal gram flour — natural cooling protein drink.",
+      "detailedDescription": "Roasted Bengal gram flour — natural cooling protein drink.",
+      "desc": "Roasted Bengal gram flour — natural cooling protein drink.",
+      "image": "",
+      "galleryImages": [],
+      "size": "1kg / 550g",
+      "price": 150,
+      "sourceUrl": "https://yashanaturals.com/product/channa-sattu/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-91",
+          "sku": "YASHA-WOO-91",
+          "name": "1kg",
+          "packageSize": 1,
+          "unit": "kg",
+          "weightGrams": 1000,
+          "sellingPricePaise": 30000,
+          "mrpPaise": 30000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        },
+        {
+          "variantId": "woo-90",
+          "sku": "YASHA-WOO-90",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 15000,
+          "mrpPaise": 15000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-86",
+      "slug": "missa-atta",
+      "name": "Missa Atta",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Traditional protein-rich missi roti flour blend.",
+      "detailedDescription": "Traditional protein-rich missi roti flour blend.",
+      "desc": "Traditional protein-rich missi roti flour blend.",
+      "image": "",
+      "galleryImages": [],
+      "size": "1kg / 550g",
+      "price": 75,
+      "sourceUrl": "https://yashanaturals.com/product/missa-atta/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-88",
+          "sku": "YASHA-WOO-88",
+          "name": "1kg",
+          "packageSize": 1,
+          "unit": "kg",
+          "weightGrams": 1000,
+          "sellingPricePaise": 15000,
+          "mrpPaise": 15000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        },
+        {
+          "variantId": "woo-87",
+          "sku": "YASHA-WOO-87",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 7500,
+          "mrpPaise": 7500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-85",
+      "slug": "oats-flour-550g",
+      "name": "Oats Flour (550g)",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Whole-grain rolled oats milled fresh.",
+      "detailedDescription": "Whole-grain rolled oats milled fresh.",
+      "desc": "Whole-grain rolled oats milled fresh.",
+      "image": "",
+      "galleryImages": [],
+      "size": "550g",
+      "price": 150,
+      "sourceUrl": "https://yashanaturals.com/product/oats-flour-550g/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-85",
+          "sku": "YASHA-WOO-85",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 15000,
+          "mrpPaise": 15000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-84",
+      "slug": "barnyard-millet-flour-550g",
+      "name": "Barnyard Millet Flour (550g)",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Light, easily digestible barnyard millet flour.",
+      "detailedDescription": "Light, easily digestible barnyard millet flour.",
+      "desc": "Light, easily digestible barnyard millet flour.",
+      "image": "/images/yasha-catalog/1925f9c758099f41690fba97af0c196765db8c3cb304d322303a01cf7549c180.png",
+      "galleryImages": [
+        {
+          "id": "257",
+          "label": "Barnyard Flour Natural Pantry Display",
+          "alt": "",
+          "src": "/images/yasha-catalog/1925f9c758099f41690fba97af0c196765db8c3cb304d322303a01cf7549c180.png"
+        },
+        {
+          "id": "130",
+          "label": "barnyard-millet-flour-550g-2-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/60c8677fcd63eb607788212d5718c7683b36d4aa13808e7dd38face8869174c0.jpg"
+        }
+      ],
+      "size": "550g",
+      "price": 225,
+      "sourceUrl": "https://yashanaturals.com/product/barnyard-millet-flour-550g/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-84",
+          "sku": "YASHA-WOO-84",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 22500,
+          "mrpPaise": 22500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-83",
+      "slug": "foxtail-millet-flour-550g",
+      "name": "Foxtail Millet Flour (550g)",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Positive millet flour rich in dietary fibre.",
+      "detailedDescription": "Positive millet flour rich in dietary fibre.",
+      "desc": "Positive millet flour rich in dietary fibre.",
+      "image": "",
+      "galleryImages": [],
+      "size": "550g",
+      "price": 200,
+      "sourceUrl": "https://yashanaturals.com/product/foxtail-millet-flour-550g/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-83",
+          "sku": "YASHA-WOO-83",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 20000,
+          "mrpPaise": 20000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-80",
+      "slug": "ragi-aata-finger-millet",
+      "name": "Ragi Aata (Finger Millet)",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Calcium-rich stone-ground finger millet flour.",
+      "detailedDescription": "Calcium-rich stone-ground finger millet flour.",
+      "desc": "Calcium-rich stone-ground finger millet flour.",
+      "image": "/images/yasha-catalog/e127ee7845d80efdaaaf4549167235f0b1d0b35b391fc0e2db8ba25d5cb50fd3.png",
+      "galleryImages": [
+        {
+          "id": "258",
+          "label": "YASHA Naturals Ragi Flour Packaging",
+          "alt": "",
+          "src": "/images/yasha-catalog/e127ee7845d80efdaaaf4549167235f0b1d0b35b391fc0e2db8ba25d5cb50fd3.png"
+        }
+      ],
+      "size": "1kg / 550g",
+      "price": 70,
+      "sourceUrl": "https://yashanaturals.com/product/ragi-aata-finger-millet/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-82",
+          "sku": "YASHA-WOO-82",
+          "name": "1kg",
+          "packageSize": 1,
+          "unit": "kg",
+          "weightGrams": 1000,
+          "sellingPricePaise": 14000,
+          "mrpPaise": 14000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/e127ee7845d80efdaaaf4549167235f0b1d0b35b391fc0e2db8ba25d5cb50fd3.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-81",
+          "sku": "YASHA-WOO-81",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 7000,
+          "mrpPaise": 7000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/e127ee7845d80efdaaaf4549167235f0b1d0b35b391fc0e2db8ba25d5cb50fd3.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woo-77",
+      "slug": "jowar-aata-sorghum-flour",
+      "name": "Jowar Aata (Sorghum Flour)",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Gluten-free, fibre-rich sorghum millet flour.",
+      "detailedDescription": "Gluten-free, fibre-rich sorghum millet flour.",
+      "desc": "Gluten-free, fibre-rich sorghum millet flour.",
+      "image": "/images/yasha-catalog/8eabe4987eed7048441d8bc828dedcf50f63dc89e6b78abf13a19a32ef668009.png",
+      "galleryImages": [
+        {
+          "id": "252",
+          "label": "Premium Jowar Aata Pouch Display",
+          "alt": "",
+          "src": "/images/yasha-catalog/8eabe4987eed7048441d8bc828dedcf50f63dc89e6b78abf13a19a32ef668009.png"
+        },
+        {
+          "id": "172",
+          "label": "jowar-aata-sorghum-flour-2-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/f7a89b1f278b9cd39f74cea02edf845c0f4a0594a2fa8917ddcb565564eace37.jpg"
+        }
+      ],
+      "size": "1kg / 550g",
+      "price": 60,
+      "sourceUrl": "https://yashanaturals.com/product/jowar-aata-sorghum-flour/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-79",
+          "sku": "YASHA-WOO-79",
+          "name": "1kg",
+          "packageSize": 1,
+          "unit": "kg",
+          "weightGrams": 1000,
+          "sellingPricePaise": 12000,
+          "mrpPaise": 12000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/8eabe4987eed7048441d8bc828dedcf50f63dc89e6b78abf13a19a32ef668009.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-78",
+          "sku": "YASHA-WOO-78",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 6000,
+          "mrpPaise": 6000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/8eabe4987eed7048441d8bc828dedcf50f63dc89e6b78abf13a19a32ef668009.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woo-74",
+      "slug": "makka-aata-maize-flour",
+      "name": "Makka Aata (Maize Flour)",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Traditional golden corn flour for winter makki ki roti.",
+      "detailedDescription": "Traditional golden corn flour for winter makki ki roti.",
+      "desc": "Traditional golden corn flour for winter makki ki roti.",
+      "image": "/images/yasha-catalog/d536c671c2777517dc1090da1fba9b468d0b8c416d19f99769c4befa26fd7135.png",
+      "galleryImages": [
+        {
+          "id": "259",
+          "label": "YASHA Naturals Maize Flour Showcase",
+          "alt": "",
+          "src": "/images/yasha-catalog/d536c671c2777517dc1090da1fba9b468d0b8c416d19f99769c4befa26fd7135.png"
+        }
+      ],
+      "size": "1kg / 550g",
+      "price": 50,
+      "sourceUrl": "https://yashanaturals.com/product/makka-aata-maize-flour/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-76",
+          "sku": "YASHA-WOO-76",
+          "name": "1kg",
+          "packageSize": 1,
+          "unit": "kg",
+          "weightGrams": 1000,
+          "sellingPricePaise": 10000,
+          "mrpPaise": 10000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/d536c671c2777517dc1090da1fba9b468d0b8c416d19f99769c4befa26fd7135.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-75",
+          "sku": "YASHA-WOO-75",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 5000,
+          "mrpPaise": 5000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/d536c671c2777517dc1090da1fba9b468d0b8c416d19f99769c4befa26fd7135.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woo-71",
+      "slug": "bajra-aata-pearl-millet",
+      "name": "Bajra Aata (Pearl Millet)",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Wholesome, iron-rich pearl millet flour.",
+      "detailedDescription": "Wholesome, iron-rich pearl millet flour.",
+      "desc": "Wholesome, iron-rich pearl millet flour.",
+      "image": "",
+      "galleryImages": [],
+      "size": "1kg / 550g",
+      "price": 40,
+      "sourceUrl": "https://yashanaturals.com/product/bajra-aata-pearl-millet/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-73",
+          "sku": "YASHA-WOO-73",
+          "name": "1kg",
+          "packageSize": 1,
+          "unit": "kg",
+          "weightGrams": 1000,
+          "sellingPricePaise": 8000,
+          "mrpPaise": 8000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        },
+        {
+          "variantId": "woo-72",
+          "sku": "YASHA-WOO-72",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 4000,
+          "mrpPaise": 4000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-70",
+      "slug": "singhade-ka-aata-water-chestnut-550g",
+      "name": "Singhade Ka Aata (Water Chestnut) (550g)",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Pure water chestnut flour, ideal for fasting and healthy baking.",
+      "detailedDescription": "Pure water chestnut flour, ideal for fasting and healthy baking.",
+      "desc": "Pure water chestnut flour, ideal for fasting and healthy baking.",
+      "image": "",
+      "galleryImages": [],
+      "size": "550g",
+      "price": 120,
+      "sourceUrl": "https://yashanaturals.com/product/singhade-ka-aata-water-chestnut-550g/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-70",
+          "sku": "YASHA-WOO-70",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 12000,
+          "mrpPaise": 12000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-69",
+      "slug": "kuttu-atta-buckwheat-flour-550g",
+      "name": "Kuttu Atta (Buckwheat Flour) (550g)",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Nutritious gluten-free fasting & everyday buckwheat flour.",
+      "detailedDescription": "Nutritious gluten-free fasting & everyday buckwheat flour.",
+      "desc": "Nutritious gluten-free fasting & everyday buckwheat flour.",
+      "image": "",
+      "galleryImages": [],
+      "size": "550g",
+      "price": 110,
+      "sourceUrl": "https://yashanaturals.com/product/kuttu-atta-buckwheat-flour-550g/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-69",
+          "sku": "YASHA-WOO-69",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 11000,
+          "mrpPaise": 11000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-66",
+      "slug": "rice-flour",
+      "name": "Rice Flour",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Fine, pure rice flour for rotis, dosas, and traditional sweets.",
+      "detailedDescription": "Fine, pure rice flour for rotis, dosas, and traditional sweets.",
+      "desc": "Fine, pure rice flour for rotis, dosas, and traditional sweets.",
+      "image": "",
+      "galleryImages": [],
+      "size": "1kg / 550g",
+      "price": 70,
+      "sourceUrl": "https://yashanaturals.com/product/rice-flour/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-68",
+          "sku": "YASHA-WOO-68",
+          "name": "1kg",
+          "packageSize": 1,
+          "unit": "kg",
+          "weightGrams": 1000,
+          "sellingPricePaise": 14000,
+          "mrpPaise": 14000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        },
+        {
+          "variantId": "woo-67",
+          "sku": "YASHA-WOO-67",
+          "name": "550g",
+          "packageSize": 550,
+          "unit": "g",
+          "weightGrams": 550,
+          "sellingPricePaise": 7000,
+          "mrpPaise": 7000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-63",
+      "slug": "besan-gram-flour",
+      "name": "Besan (Gram Flour)",
+      "category": "Flours",
+      "displayCategory": "Flours, Sattu & Millets",
+      "shortDescription": "Low-RPM stone-milled chana dal besan with natural nutty aroma.",
+      "detailedDescription": "Low-RPM stone-milled chana dal besan with natural nutty aroma.",
+      "desc": "Low-RPM stone-milled chana dal besan with natural nutty aroma.",
+      "image": "/images/yasha-catalog/9c5659867d5a4b088c0a50cc26691467e74786f265e90fe1a92f1e639686d992.png",
+      "galleryImages": [
+        {
+          "id": "251",
+          "label": "Natural Besan Packaging Showcase",
+          "alt": "",
+          "src": "/images/yasha-catalog/9c5659867d5a4b088c0a50cc26691467e74786f265e90fe1a92f1e639686d992.png"
+        },
+        {
+          "id": "132",
+          "label": "besan-gram-flour-2-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/12c3cd1cb5c3892373dcc2550771caa20fe0d203a9156da8f174a2fddb14df01.jpg"
+        }
+      ],
+      "size": "1kg / 500g",
+      "price": 85,
+      "sourceUrl": "https://yashanaturals.com/product/besan-gram-flour/",
+      "sourceCategories": [
+        {
+          "id": 18,
+          "name": "Flours, Sattu & Millets",
+          "slug": "flours-sattu-millets",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-65",
+          "sku": "YASHA-WOO-65",
+          "name": "1kg",
+          "packageSize": 1,
+          "unit": "kg",
+          "weightGrams": 1000,
+          "sellingPricePaise": 17000,
+          "mrpPaise": 17000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/9c5659867d5a4b088c0a50cc26691467e74786f265e90fe1a92f1e639686d992.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-64",
+          "sku": "YASHA-WOO-64",
+          "name": "500g",
+          "packageSize": 500,
+          "unit": "g",
+          "weightGrams": 500,
+          "sellingPricePaise": 8500,
+          "mrpPaise": 8500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/9c5659867d5a4b088c0a50cc26691467e74786f265e90fe1a92f1e639686d992.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woo-62",
+      "slug": "rose-petals-dried-10g",
+      "name": "Rose Petals (Dried) (10g)",
+      "category": "Spices",
+      "displayCategory": "Ground Spices & Masalas",
+      "shortDescription": "Fragrant sun-dried natural rose petals for desserts and teas.",
+      "detailedDescription": "Fragrant sun-dried natural rose petals for desserts and teas.",
+      "desc": "Fragrant sun-dried natural rose petals for desserts and teas.",
+      "image": "",
+      "galleryImages": [],
+      "size": "10g",
+      "price": 40,
+      "sourceUrl": "https://yashanaturals.com/product/rose-petals-dried-10g/",
+      "sourceCategories": [
+        {
+          "id": 17,
+          "name": "Ground Spices & Masalas",
+          "slug": "ground-spices",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-62",
+          "sku": "YASHA-WOO-62",
+          "name": "10g",
+          "packageSize": 10,
+          "unit": "g",
+          "weightGrams": 10,
+          "sellingPricePaise": 4000,
+          "mrpPaise": 4000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-61",
+      "slug": "pudina-powder-mint-10g",
+      "name": "Pudina Powder (Mint) (10g)",
+      "category": "Spices",
+      "displayCategory": "Ground Spices & Masalas",
+      "shortDescription": "Shade-dried crushed mint leaves.",
+      "detailedDescription": "Shade-dried crushed mint leaves.",
+      "desc": "Shade-dried crushed mint leaves.",
+      "image": "",
+      "galleryImages": [],
+      "size": "10g",
+      "price": 50,
+      "sourceUrl": "https://yashanaturals.com/product/pudina-powder-mint-10g/",
+      "sourceCategories": [
+        {
+          "id": 17,
+          "name": "Ground Spices & Masalas",
+          "slug": "ground-spices",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-61",
+          "sku": "YASHA-WOO-61",
+          "name": "10g",
+          "packageSize": 10,
+          "unit": "g",
+          "weightGrams": 10,
+          "sellingPricePaise": 5000,
+          "mrpPaise": 5000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-60",
+      "slug": "hing-asafoetida-10g",
+      "name": "Hing (Asafoetida) (10g)",
+      "category": "Spices",
+      "displayCategory": "Ground Spices & Masalas",
+      "shortDescription": "Strong, pure compounded asafoetida for tempering.",
+      "detailedDescription": "Strong, pure compounded asafoetida for tempering.",
+      "desc": "Strong, pure compounded asafoetida for tempering.",
+      "image": "/images/yasha-catalog/62d6cd79622ca48718cc056b467d8e5eed3acce8dfa2baad40e0e595057725ab.png",
+      "galleryImages": [
+        {
+          "id": "260",
+          "label": "Premium Hing Spice Jar Product Shot",
+          "alt": "",
+          "src": "/images/yasha-catalog/62d6cd79622ca48718cc056b467d8e5eed3acce8dfa2baad40e0e595057725ab.png"
+        }
+      ],
+      "size": "10g",
+      "price": 400,
+      "sourceUrl": "https://yashanaturals.com/product/hing-asafoetida-10g/",
+      "sourceCategories": [
+        {
+          "id": 17,
+          "name": "Ground Spices & Masalas",
+          "slug": "ground-spices",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-60",
+          "sku": "YASHA-WOO-60",
+          "name": "10g",
+          "packageSize": 10,
+          "unit": "g",
+          "weightGrams": 10,
+          "sellingPricePaise": 40000,
+          "mrpPaise": 40000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-59",
+      "slug": "shahi-jeera-50g",
+      "name": "Shahi Jeera (50g)",
+      "category": "Spices",
+      "displayCategory": "Ground Spices & Masalas",
+      "shortDescription": "Premium aromatic imperial cumin seeds.",
+      "detailedDescription": "Premium aromatic imperial cumin seeds.",
+      "desc": "Premium aromatic imperial cumin seeds.",
+      "image": "",
+      "galleryImages": [],
+      "size": "50g",
+      "price": 100,
+      "sourceUrl": "https://yashanaturals.com/product/shahi-jeera-50g/",
+      "sourceCategories": [
+        {
+          "id": 17,
+          "name": "Ground Spices & Masalas",
+          "slug": "ground-spices",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-59",
+          "sku": "YASHA-WOO-59",
+          "name": "50g",
+          "packageSize": 50,
+          "unit": "g",
+          "weightGrams": 50,
+          "sellingPricePaise": 10000,
+          "mrpPaise": 10000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-58",
+      "slug": "kali-mirch-powder-black-pepper-50g",
+      "name": "Kali Mirch Powder (Black Pepper) (50g)",
+      "category": "Spices",
+      "displayCategory": "Ground Spices & Masalas",
+      "shortDescription": "Freshly crushed bold black peppercorns.",
+      "detailedDescription": "Freshly crushed bold black peppercorns.",
+      "desc": "Freshly crushed bold black peppercorns.",
+      "image": "",
+      "galleryImages": [],
+      "size": "50g",
+      "price": 100,
+      "sourceUrl": "https://yashanaturals.com/product/kali-mirch-powder-black-pepper-50g/",
+      "sourceCategories": [
+        {
+          "id": 17,
+          "name": "Ground Spices & Masalas",
+          "slug": "ground-spices",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-58",
+          "sku": "YASHA-WOO-58",
+          "name": "50g",
+          "packageSize": 50,
+          "unit": "g",
+          "weightGrams": 50,
+          "sellingPricePaise": 10000,
+          "mrpPaise": 10000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-57",
+      "slug": "gunpowder-idli-podi-100g",
+      "name": "Gunpowder (Idli Podi) (100g)",
+      "category": "Spices",
+      "displayCategory": "Ground Spices & Masalas",
+      "shortDescription": "Coarse roasted lentil & red chilli spice powder.",
+      "detailedDescription": "Coarse roasted lentil & red chilli spice powder.",
+      "desc": "Coarse roasted lentil & red chilli spice powder.",
+      "image": "/images/yasha-catalog/7c675701029a402821090939a8ce90a97165933db1dd08b1985e5efd82a999ad.png",
+      "galleryImages": [
+        {
+          "id": "262",
+          "label": "Yasha Naturals Gunpowder Idli Podi",
+          "alt": "",
+          "src": "/images/yasha-catalog/7c675701029a402821090939a8ce90a97165933db1dd08b1985e5efd82a999ad.png"
+        }
+      ],
+      "size": "100g",
+      "price": 90,
+      "sourceUrl": "https://yashanaturals.com/product/gunpowder-idli-podi-100g/",
+      "sourceCategories": [
+        {
+          "id": 17,
+          "name": "Ground Spices & Masalas",
+          "slug": "ground-spices",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-57",
+          "sku": "YASHA-WOO-57",
+          "name": "100g",
+          "packageSize": 100,
+          "unit": "g",
+          "weightGrams": 100,
+          "sellingPricePaise": 9000,
+          "mrpPaise": 9000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-56",
+      "slug": "jeeravan-masala-100g",
+      "name": "Jeeravan Masala (100g)",
+      "category": "Spices",
+      "displayCategory": "Ground Spices & Masalas",
+      "shortDescription": "Classic Indori spice sprinkle for poha, kachori, and snacks.",
+      "detailedDescription": "Classic Indori spice sprinkle for poha, kachori, and snacks.",
+      "desc": "Classic Indori spice sprinkle for poha, kachori, and snacks.",
+      "image": "/images/yasha-catalog/acea0244eb3522081076d4284548a8082b58470aae20c6e2908ddafffe4a0a54.png",
+      "galleryImages": [
+        {
+          "id": "261",
+          "label": "Jeeravan Spice Pouch with Rajasthani Flavors",
+          "alt": "",
+          "src": "/images/yasha-catalog/acea0244eb3522081076d4284548a8082b58470aae20c6e2908ddafffe4a0a54.png"
+        },
+        {
+          "id": "159",
+          "label": "jeeravan-masala-100g-2-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/98edb40ad15feeb201a80e2c4164c7ed9461a3724bb63bc3e826e1f71a896592.jpg"
+        }
+      ],
+      "size": "100g",
+      "price": 90,
+      "sourceUrl": "https://yashanaturals.com/product/jeeravan-masala-100g/",
+      "sourceCategories": [
+        {
+          "id": 17,
+          "name": "Ground Spices & Masalas",
+          "slug": "ground-spices",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-56",
+          "sku": "YASHA-WOO-56",
+          "name": "100g",
+          "packageSize": 100,
+          "unit": "g",
+          "weightGrams": 100,
+          "sellingPricePaise": 9000,
+          "mrpPaise": 9000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-55",
+      "slug": "pav-bhaji-masala-100g",
+      "name": "Pav Bhaji Masala (100g)",
+      "category": "Spices",
+      "displayCategory": "Ground Spices & Masalas",
+      "shortDescription": "Street-style aromatic blend with zero synthetic dyes.",
+      "detailedDescription": "Street-style aromatic blend with zero synthetic dyes.",
+      "desc": "Street-style aromatic blend with zero synthetic dyes.",
+      "image": "/images/yasha-catalog/75b0da400c869aef45f096af6ff26348f601eb7dc2c023a0ff4d32fff074fc68.png",
+      "galleryImages": [
+        {
+          "id": "263",
+          "label": "Pav Bhaji Masala Spice Pouch",
+          "alt": "",
+          "src": "/images/yasha-catalog/75b0da400c869aef45f096af6ff26348f601eb7dc2c023a0ff4d32fff074fc68.png"
+        }
+      ],
+      "size": "100g",
+      "price": 90,
+      "sourceUrl": "https://yashanaturals.com/product/pav-bhaji-masala-100g/",
+      "sourceCategories": [
+        {
+          "id": 17,
+          "name": "Ground Spices & Masalas",
+          "slug": "ground-spices",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-55",
+          "sku": "YASHA-WOO-55",
+          "name": "100g",
+          "packageSize": 100,
+          "unit": "g",
+          "weightGrams": 100,
+          "sellingPricePaise": 9000,
+          "mrpPaise": 9000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": []
+        }
+      ]
+    },
+    {
+      "id": "woo-52",
+      "slug": "chai-masala",
+      "name": "Chai Masala",
+      "category": "Spices",
+      "displayCategory": "Ground Spices & Masalas",
+      "shortDescription": "Warming blend of cardamom, ginger, cinnamon, and cloves.",
+      "detailedDescription": "Warming blend of cardamom, ginger, cinnamon, and cloves.",
+      "desc": "Warming blend of cardamom, ginger, cinnamon, and cloves.",
+      "image": "/images/yasha-catalog/8109a53e9b224463b32f21941dc2d2bf4ff5eb9c04697f4aeda0bce9fda521a8.png",
+      "galleryImages": [
+        {
+          "id": "264",
+          "label": "Yasha Naturals Chai Masala Blend",
+          "alt": "",
+          "src": "/images/yasha-catalog/8109a53e9b224463b32f21941dc2d2bf4ff5eb9c04697f4aeda0bce9fda521a8.png"
+        },
+        {
+          "id": "136",
+          "label": "chai-masala-2-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/6459196285daf2604191bd7c71cfc2782912099b2f1e0b0d9d1550e5396233ea.jpg"
+        },
+        {
+          "id": "137",
+          "label": "chai-masala-3-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/81d75e96b219457f68be1980c8d81d303362b479fd7991e1fc211ff0607dfd90.jpg"
+        }
+      ],
+      "size": "100g / 50g",
+      "price": 125,
+      "sourceUrl": "https://yashanaturals.com/product/chai-masala/",
+      "sourceCategories": [
+        {
+          "id": 17,
+          "name": "Ground Spices & Masalas",
+          "slug": "ground-spices",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-54",
+          "sku": "YASHA-WOO-54",
+          "name": "100g",
+          "packageSize": 100,
+          "unit": "g",
+          "weightGrams": 100,
+          "sellingPricePaise": 22000,
+          "mrpPaise": 22000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/8109a53e9b224463b32f21941dc2d2bf4ff5eb9c04697f4aeda0bce9fda521a8.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-53",
+          "sku": "YASHA-WOO-53",
+          "name": "50g",
+          "packageSize": 50,
+          "unit": "g",
+          "weightGrams": 50,
+          "sellingPricePaise": 12500,
+          "mrpPaise": 12500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/8109a53e9b224463b32f21941dc2d2bf4ff5eb9c04697f4aeda0bce9fda521a8.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woo-48",
+      "slug": "chaat-masala",
+      "name": "Chaat Masala",
+      "category": "Spices",
+      "displayCategory": "Ground Spices & Masalas",
+      "shortDescription": "Zesty, tangy spice mix for fruits, salads, and snacks.",
+      "detailedDescription": "Zesty, tangy spice mix for fruits, salads, and snacks.",
+      "desc": "Zesty, tangy spice mix for fruits, salads, and snacks.",
+      "image": "/images/yasha-catalog/e0f4a870e4800d372817e0cfa79fbcca484ffe2b1dbb2a618e305ff22d127826.png",
+      "galleryImages": [
+        {
+          "id": "249",
+          "label": "Yasha Naturals Chaat Masala Showcase",
+          "alt": "",
+          "src": "/images/yasha-catalog/e0f4a870e4800d372817e0cfa79fbcca484ffe2b1dbb2a618e305ff22d127826.png"
+        },
+        {
+          "id": "134",
+          "label": "chaat-masala-2-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/a6ced8d8326edbe159aaa20e30c2f8a152db43779ce5b27342854ba2ad0a1c09.jpg"
+        }
+      ],
+      "size": "500g / 200g / 100g",
+      "price": 80,
+      "sourceUrl": "https://yashanaturals.com/product/chaat-masala/",
+      "sourceCategories": [
+        {
+          "id": 17,
+          "name": "Ground Spices & Masalas",
+          "slug": "ground-spices",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-51",
+          "sku": "YASHA-WOO-51",
+          "name": "500g",
+          "packageSize": 500,
+          "unit": "g",
+          "weightGrams": 500,
+          "sellingPricePaise": 40000,
+          "mrpPaise": 40000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/e0f4a870e4800d372817e0cfa79fbcca484ffe2b1dbb2a618e305ff22d127826.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-50",
+          "sku": "YASHA-WOO-50",
+          "name": "200g",
+          "packageSize": 200,
+          "unit": "g",
+          "weightGrams": 200,
+          "sellingPricePaise": 16000,
+          "mrpPaise": 16000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/e0f4a870e4800d372817e0cfa79fbcca484ffe2b1dbb2a618e305ff22d127826.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-49",
+          "sku": "YASHA-WOO-49",
+          "name": "100g",
+          "packageSize": 100,
+          "unit": "g",
+          "weightGrams": 100,
+          "sellingPricePaise": 8000,
+          "mrpPaise": 8000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/e0f4a870e4800d372817e0cfa79fbcca484ffe2b1dbb2a618e305ff22d127826.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woo-44",
+      "slug": "chana-masala",
+      "name": "Chana Masala",
+      "category": "Spices",
+      "displayCategory": "Ground Spices & Masalas",
+      "shortDescription": "Rich, aromatic masala crafted for hearty chickpea curries.",
+      "detailedDescription": "Rich, aromatic masala crafted for hearty chickpea curries.",
+      "desc": "Rich, aromatic masala crafted for hearty chickpea curries.",
+      "image": "/images/yasha-catalog/33a69a5c3238f21b305a5d2735bd88fd08463526f70786137f86726e353e39cf.png",
+      "galleryImages": [
+        {
+          "id": "248",
+          "label": "Yasha Naturals Chana Masala Showcase",
+          "alt": "",
+          "src": "/images/yasha-catalog/33a69a5c3238f21b305a5d2735bd88fd08463526f70786137f86726e353e39cf.png"
+        },
+        {
+          "id": "141",
+          "label": "chana-masala-2-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/cb7303b972bc8427bc25a9b8aa0cb584df9180165010985e79906053bc9fc97a.jpg"
+        }
+      ],
+      "size": "500g / 200g / 100g",
+      "price": 90,
+      "sourceUrl": "https://yashanaturals.com/product/chana-masala/",
+      "sourceCategories": [
+        {
+          "id": 17,
+          "name": "Ground Spices & Masalas",
+          "slug": "ground-spices",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-47",
+          "sku": "YASHA-WOO-47",
+          "name": "500g",
+          "packageSize": 500,
+          "unit": "g",
+          "weightGrams": 500,
+          "sellingPricePaise": 45000,
+          "mrpPaise": 45000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/33a69a5c3238f21b305a5d2735bd88fd08463526f70786137f86726e353e39cf.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-46",
+          "sku": "YASHA-WOO-46",
+          "name": "200g",
+          "packageSize": 200,
+          "unit": "g",
+          "weightGrams": 200,
+          "sellingPricePaise": 18000,
+          "mrpPaise": 18000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/33a69a5c3238f21b305a5d2735bd88fd08463526f70786137f86726e353e39cf.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-45",
+          "sku": "YASHA-WOO-45",
+          "name": "100g",
+          "packageSize": 100,
+          "unit": "g",
+          "weightGrams": 100,
+          "sellingPricePaise": 9000,
+          "mrpPaise": 9000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/33a69a5c3238f21b305a5d2735bd88fd08463526f70786137f86726e353e39cf.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woo-40",
+      "slug": "sambhar-masala",
+      "name": "Sambhar Masala",
+      "category": "Spices",
+      "displayCategory": "Ground Spices & Masalas",
+      "shortDescription": "Authentic South Indian style roasted lentil and spice blend.",
+      "detailedDescription": "Authentic South Indian style roasted lentil and spice blend.",
+      "desc": "Authentic South Indian style roasted lentil and spice blend.",
+      "image": "/images/yasha-catalog/c0cbbf5c861db3a775999eeb0db8cda3a8f39d07338b09bb05f33368ad7da13b.png",
+      "galleryImages": [
+        {
+          "id": "247",
+          "label": "Yasha Naturals Sambhar Masala Showcase",
+          "alt": "",
+          "src": "/images/yasha-catalog/c0cbbf5c861db3a775999eeb0db8cda3a8f39d07338b09bb05f33368ad7da13b.png"
+        },
+        {
+          "id": "170",
+          "label": "sambhar-masala-2-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/db9f904fee6db4894aa65db5901b30666d5a448d8aadafc2142b45cfcd6da95f.jpg"
+        }
+      ],
+      "size": "500g / 200g / 100g",
+      "price": 80,
+      "sourceUrl": "https://yashanaturals.com/product/sambhar-masala/",
+      "sourceCategories": [
+        {
+          "id": 17,
+          "name": "Ground Spices & Masalas",
+          "slug": "ground-spices",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-43",
+          "sku": "YASHA-WOO-43",
+          "name": "500g",
+          "packageSize": 500,
+          "unit": "g",
+          "weightGrams": 500,
+          "sellingPricePaise": 40000,
+          "mrpPaise": 40000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/c0cbbf5c861db3a775999eeb0db8cda3a8f39d07338b09bb05f33368ad7da13b.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-42",
+          "sku": "YASHA-WOO-42",
+          "name": "200g",
+          "packageSize": 200,
+          "unit": "g",
+          "weightGrams": 200,
+          "sellingPricePaise": 16000,
+          "mrpPaise": 16000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/c0cbbf5c861db3a775999eeb0db8cda3a8f39d07338b09bb05f33368ad7da13b.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-41",
+          "sku": "YASHA-WOO-41",
+          "name": "100g",
+          "packageSize": 100,
+          "unit": "g",
+          "weightGrams": 100,
+          "sellingPricePaise": 8000,
+          "mrpPaise": 8000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/c0cbbf5c861db3a775999eeb0db8cda3a8f39d07338b09bb05f33368ad7da13b.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woo-37",
+      "slug": "garam-masala",
+      "name": "Garam Masala",
+      "category": "Spices",
+      "displayCategory": "Ground Spices & Masalas",
+      "shortDescription": "Traditional handmade blend of roasted whole spices.",
+      "detailedDescription": "Traditional handmade blend of roasted whole spices.",
+      "desc": "Traditional handmade blend of roasted whole spices.",
+      "image": "/images/yasha-catalog/485f4f5e03cc985428354d35aa8eb5933aef9d09b1f93817da27f8dfd2ff6d85.png",
+      "galleryImages": [
+        {
+          "id": "246",
+          "label": "YASHA Naturals Garam Masala Pouch",
+          "alt": "",
+          "src": "/images/yasha-catalog/485f4f5e03cc985428354d35aa8eb5933aef9d09b1f93817da27f8dfd2ff6d85.png"
+        },
+        {
+          "id": "147",
+          "label": "garam-masala-2-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/0206ec478c87c3aed0852974780c17a6f9a402180e9d4aea81f61577d47c3976.jpg"
+        }
+      ],
+      "size": "100g / 50g",
+      "price": 85,
+      "sourceUrl": "https://yashanaturals.com/product/garam-masala/",
+      "sourceCategories": [
+        {
+          "id": 17,
+          "name": "Ground Spices & Masalas",
+          "slug": "ground-spices",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-39",
+          "sku": "YASHA-WOO-39",
+          "name": "100g",
+          "packageSize": 100,
+          "unit": "g",
+          "weightGrams": 100,
+          "sellingPricePaise": 17000,
+          "mrpPaise": 17000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/485f4f5e03cc985428354d35aa8eb5933aef9d09b1f93817da27f8dfd2ff6d85.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-38",
+          "sku": "YASHA-WOO-38",
+          "name": "50g",
+          "packageSize": 50,
+          "unit": "g",
+          "weightGrams": 50,
+          "sellingPricePaise": 8500,
+          "mrpPaise": 8500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/485f4f5e03cc985428354d35aa8eb5933aef9d09b1f93817da27f8dfd2ff6d85.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woo-33",
+      "slug": "amchur-powder-dry-mango",
+      "name": "Amchur Powder (Dry Mango)",
+      "category": "Spices",
+      "displayCategory": "Ground Spices & Masalas",
+      "shortDescription": "Tangy sun-dried raw mango powder ground in small batches.",
+      "detailedDescription": "Tangy sun-dried raw mango powder ground in small batches.",
+      "desc": "Tangy sun-dried raw mango powder ground in small batches.",
+      "image": "/images/yasha-catalog/25ab0d23731e4e7db13f0b0e01519fe04c7ac1abb0dd33b2f99211ebf0e5ad2c.png",
+      "galleryImages": [
+        {
+          "id": "242",
+          "label": "Yasha Naturals Amchur Powder Display",
+          "alt": "",
+          "src": "/images/yasha-catalog/25ab0d23731e4e7db13f0b0e01519fe04c7ac1abb0dd33b2f99211ebf0e5ad2c.png"
+        },
+        {
+          "id": "128",
+          "label": "amchur-powder-dry-mango-2-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/e14c5d54d9a1adbd46a27a124ece6123854b334bbdc5cae795d62d6e557abcec.jpg"
+        }
+      ],
+      "size": "500g / 200g / 100g",
+      "price": 70,
+      "sourceUrl": "https://yashanaturals.com/product/amchur-powder-dry-mango/",
+      "sourceCategories": [
+        {
+          "id": 17,
+          "name": "Ground Spices & Masalas",
+          "slug": "ground-spices",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-36",
+          "sku": "YASHA-WOO-36",
+          "name": "500g",
+          "packageSize": 500,
+          "unit": "g",
+          "weightGrams": 500,
+          "sellingPricePaise": 35000,
+          "mrpPaise": 35000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/25ab0d23731e4e7db13f0b0e01519fe04c7ac1abb0dd33b2f99211ebf0e5ad2c.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-35",
+          "sku": "YASHA-WOO-35",
+          "name": "200g",
+          "packageSize": 200,
+          "unit": "g",
+          "weightGrams": 200,
+          "sellingPricePaise": 14000,
+          "mrpPaise": 14000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/25ab0d23731e4e7db13f0b0e01519fe04c7ac1abb0dd33b2f99211ebf0e5ad2c.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-34",
+          "sku": "YASHA-WOO-34",
+          "name": "100g",
+          "packageSize": 100,
+          "unit": "g",
+          "weightGrams": 100,
+          "sellingPricePaise": 7000,
+          "mrpPaise": 7000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/25ab0d23731e4e7db13f0b0e01519fe04c7ac1abb0dd33b2f99211ebf0e5ad2c.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woo-29",
+      "slug": "dhaniya-powder-coriander",
+      "name": "Dhaniya Powder (Coriander)",
+      "category": "Spices",
+      "displayCategory": "Ground Spices & Masalas",
+      "shortDescription": "Freshly ground aromatic coriander seeds for everyday Indian curries.",
+      "detailedDescription": "Freshly ground aromatic coriander seeds for everyday Indian curries.",
+      "desc": "Freshly ground aromatic coriander seeds for everyday Indian curries.",
+      "image": "/images/yasha-catalog/2a26379f481276341593299d3e22e102d54ce17ba57c8b0083220e06ea6e1cab.png",
+      "galleryImages": [
+        {
+          "id": "245",
+          "label": "YASHA Naturals Dhaniya Powder Packaging",
+          "alt": "",
+          "src": "/images/yasha-catalog/2a26379f481276341593299d3e22e102d54ce17ba57c8b0083220e06ea6e1cab.png"
+        },
+        {
+          "id": "143",
+          "label": "dhaniya-powder-coriander-2-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/8a9d48ccd2575b02a80ea27f12e5b90c2a16c0a0f5406e1f3becc9661a007d19.jpg"
+        }
+      ],
+      "size": "500g / 200g / 100g",
+      "price": 50,
+      "sourceUrl": "https://yashanaturals.com/product/dhaniya-powder-coriander/",
+      "sourceCategories": [
+        {
+          "id": 17,
+          "name": "Ground Spices & Masalas",
+          "slug": "ground-spices",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-32",
+          "sku": "YASHA-WOO-32",
+          "name": "500g",
+          "packageSize": 500,
+          "unit": "g",
+          "weightGrams": 500,
+          "sellingPricePaise": 22500,
+          "mrpPaise": 22500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/2a26379f481276341593299d3e22e102d54ce17ba57c8b0083220e06ea6e1cab.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-31",
+          "sku": "YASHA-WOO-31",
+          "name": "200g",
+          "packageSize": 200,
+          "unit": "g",
+          "weightGrams": 200,
+          "sellingPricePaise": 10000,
+          "mrpPaise": 10000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/2a26379f481276341593299d3e22e102d54ce17ba57c8b0083220e06ea6e1cab.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-30",
+          "sku": "YASHA-WOO-30",
+          "name": "100g",
+          "packageSize": 100,
+          "unit": "g",
+          "weightGrams": 100,
+          "sellingPricePaise": 5000,
+          "mrpPaise": 5000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/2a26379f481276341593299d3e22e102d54ce17ba57c8b0083220e06ea6e1cab.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woo-25",
+      "slug": "mirch-powder-red-chilli",
+      "name": "Mirch Powder (Red Chilli)",
+      "category": "Spices",
+      "displayCategory": "Ground Spices & Masalas",
+      "shortDescription": "Vibrant, stone-ground red chilli powder with zero artificial colours.",
+      "detailedDescription": "Vibrant, stone-ground red chilli powder with zero artificial colours.",
+      "desc": "Vibrant, stone-ground red chilli powder with zero artificial colours.",
+      "image": "/images/yasha-catalog/1b10a2a875b0e8b618d27cd60a28d421bc4f8687a6859c0f8ebd7a2779c915e1.png",
+      "galleryImages": [
+        {
+          "id": "244",
+          "label": "Teekhi Mirch Natural Spice Pouch",
+          "alt": "",
+          "src": "/images/yasha-catalog/1b10a2a875b0e8b618d27cd60a28d421bc4f8687a6859c0f8ebd7a2779c915e1.png"
+        }
+      ],
+      "size": "500g / 200g / 100g",
+      "price": 70,
+      "sourceUrl": "https://yashanaturals.com/product/mirch-powder-red-chilli/",
+      "sourceCategories": [
+        {
+          "id": 17,
+          "name": "Ground Spices & Masalas",
+          "slug": "ground-spices",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-28",
+          "sku": "YASHA-WOO-28",
+          "name": "500g",
+          "packageSize": 500,
+          "unit": "g",
+          "weightGrams": 500,
+          "sellingPricePaise": 35000,
+          "mrpPaise": 35000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/1b10a2a875b0e8b618d27cd60a28d421bc4f8687a6859c0f8ebd7a2779c915e1.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-27",
+          "sku": "YASHA-WOO-27",
+          "name": "200g",
+          "packageSize": 200,
+          "unit": "g",
+          "weightGrams": 200,
+          "sellingPricePaise": 14000,
+          "mrpPaise": 14000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/1b10a2a875b0e8b618d27cd60a28d421bc4f8687a6859c0f8ebd7a2779c915e1.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-26",
+          "sku": "YASHA-WOO-26",
+          "name": "100g",
+          "packageSize": 100,
+          "unit": "g",
+          "weightGrams": 100,
+          "sellingPricePaise": 7000,
+          "mrpPaise": 7000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/1b10a2a875b0e8b618d27cd60a28d421bc4f8687a6859c0f8ebd7a2779c915e1.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woo-21",
+      "slug": "haldi-powder-turmeric",
+      "name": "Haldi Powder (Turmeric)",
+      "category": "Spices",
+      "displayCategory": "Ground Spices & Masalas",
+      "shortDescription": "Sun-dried, low-RPM ground pure turmeric powder with natural curcumin aroma.",
+      "detailedDescription": "Sun-dried, low-RPM ground pure turmeric powder with natural curcumin aroma.",
+      "desc": "Sun-dried, low-RPM ground pure turmeric powder with natural curcumin aroma.",
+      "image": "/images/yasha-catalog/52e97ca9e024060350192bef1cffcce840bab2b4d82d781a286dd0b0d991a072.png",
+      "galleryImages": [
+        {
+          "id": "243",
+          "label": "YASHA Naturals Haldi Powder Packaging",
+          "alt": "",
+          "src": "/images/yasha-catalog/52e97ca9e024060350192bef1cffcce840bab2b4d82d781a286dd0b0d991a072.png"
+        },
+        {
+          "id": "150",
+          "label": "haldi-powder-turmeric-2-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/6b8cdc0821008d4ecf46d7b05477d95220ba5a46cb8bdab139375b547eaa9ccd.jpg"
+        },
+        {
+          "id": "151",
+          "label": "haldi-powder-turmeric-3-1×1-1",
+          "alt": "",
+          "src": "/images/yasha-catalog/39ff1d5eb41ec69fc4f0c69d1e0d3760434298dfcc77fed22b62a98d08b3fc37.jpg"
+        }
+      ],
+      "size": "500g / 200g / 100g",
+      "price": 50,
+      "sourceUrl": "https://yashanaturals.com/product/haldi-powder-turmeric/",
+      "sourceCategories": [
+        {
+          "id": 17,
+          "name": "Ground Spices & Masalas",
+          "slug": "ground-spices",
+          "parent": 0
+        }
+      ],
+      "variants": [
+        {
+          "variantId": "woo-24",
+          "sku": "YASHA-WOO-24",
+          "name": "500g",
+          "packageSize": 500,
+          "unit": "g",
+          "weightGrams": 500,
+          "sellingPricePaise": 22500,
+          "mrpPaise": 22500,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/52e97ca9e024060350192bef1cffcce840bab2b4d82d781a286dd0b0d991a072.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-23",
+          "sku": "YASHA-WOO-23",
+          "name": "200g",
+          "packageSize": 200,
+          "unit": "g",
+          "weightGrams": 200,
+          "sellingPricePaise": 10000,
+          "mrpPaise": 10000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/52e97ca9e024060350192bef1cffcce840bab2b4d82d781a286dd0b0d991a072.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "variantId": "woo-22",
+          "sku": "YASHA-WOO-22",
+          "name": "100g",
+          "packageSize": 100,
+          "unit": "g",
+          "weightGrams": 100,
+          "sellingPricePaise": 5000,
+          "mrpPaise": 5000,
+          "sourceInStock": true,
+          "sourceBackorder": false,
+          "available": true,
+          "images": [
+            {
+              "src": "/images/yasha-catalog/52e97ca9e024060350192bef1cffcce840bab2b4d82d781a286dd0b0d991a072.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": 18,
+      "name": "Flours, Sattu &amp; Millets",
+      "slug": "flours-sattu-millets",
+      "description": "",
+      "parent": 0,
+      "count": 20,
+      "image": null,
+      "review_count": 0,
+      "permalink": "https://yashanaturals.com/product-category/flours-sattu-millets/"
+    },
+    {
+      "id": 17,
+      "name": "Ground Spices &amp; Masalas",
+      "slug": "ground-spices",
+      "description": "",
+      "parent": 0,
+      "count": 17,
+      "image": null,
+      "review_count": 0,
+      "permalink": "https://yashanaturals.com/product-category/ground-spices/"
+    },
+    {
+      "id": 19,
+      "name": "Healthy Namkeen &amp; Snacks",
+      "slug": "namkeen-snacks",
+      "description": "",
+      "parent": 0,
+      "count": 13,
+      "image": null,
+      "review_count": 0,
+      "permalink": "https://yashanaturals.com/product-category/namkeen-snacks/"
+    }
+  ],
+  "noImage": [
+    "quinoa-chikki-150g",
+    "chana-jor-minty-250g",
+    "quinoa-seeds-150g",
+    "chana-cracker-hing-teek-220g",
+    "millet-munch-160g",
+    "roasted-sorghum-flakes-100g",
+    "quinoa-puffs-80g",
+    "crunchy-munchy-150g",
+    "all-in-one-namkeen-200g",
+    "5-grain-mix-150g",
+    "sorghum-jowar-mix-masala-magic-160g",
+    "chana-jor-lime-chilly-250g",
+    "millet-mix-namkeen-160g",
+    "rajgira-flour-amaranth",
+    "jau-sattu-barley-sattu",
+    "channa-sattu",
+    "missa-atta",
+    "oats-flour-550g",
+    "foxtail-millet-flour-550g",
+    "bajra-aata-pearl-millet",
+    "singhade-ka-aata-water-chestnut-550g",
+    "kuttu-atta-buckwheat-flour-550g",
+    "rice-flour",
+    "rose-petals-dried-10g",
+    "pudina-powder-mint-10g",
+    "shahi-jeera-50g",
+    "kali-mirch-powder-black-pepper-50g"
+  ],
+  "failures": [],
+  "images": [
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/YASHA-Naturals-Multigrain-Flour-Showcase.png",
+      "file": "8b9a31bc088e8129f7bb26a94667583579f757d57bae156d6656f7fb72b1eabb.png",
+      "bytes": 2733930
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/Yasha-Naturals-Chana-Flour-Pouch.png",
+      "file": "bd4476f60eeecc840709c39747e2424b67d20d2337f492906a4c90480fbe2962.png",
+      "bytes": 2559784
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/chana-flour-550g-2-1x1-1.jpg",
+      "file": "f23936d5b3e8b453d7b18aece7f819ad50d9ad9c6b656f79b703117f8a80560c.jpg",
+      "bytes": 98553
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/Yasha-Naturals-Barley-Flour-Pouch.png",
+      "file": "1a5c3584c92245ed1d181434f596eeadf4896999bd0dfd203b932d078ad38a7e.png",
+      "bytes": 2716787
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/jau-flour-barley-550g-2-1x1-1.jpg",
+      "file": "862855efd76ffea409400ec30e543696134b296a23b21835a9959774a41a2caa.jpg",
+      "bytes": 93730
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/Natural-Soya-Flour-Packaging-Display.png",
+      "file": "1cb1a9c0afb5dcab44e4612113e21f35e7e353ee3cd36ccb3fcd7f23ebf53c2b.png",
+      "bytes": 2617720
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/soya-flour-550g-2-1x1-1.jpg",
+      "file": "972a9650243bfe10505ff2c28883a6a56b2650e11cb39abd043479ff55d3aea4.jpg",
+      "bytes": 100014
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/soya-flour-550g-3-1x1-1.jpg",
+      "file": "b7e5d8626b4aec590be3bf7019e962fd6c351ce3f2940d6f26eae415f0fe68a9.jpg",
+      "bytes": 96022
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/soya-flour-550g-4-1x1-1.jpg",
+      "file": "8afd70df1709233ae1d59678fc3bf7d04e5820f719cc1a06ee4d3f55d4c7e2aa.jpg",
+      "bytes": 97257
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/Khapli-Emmer-Wheat-Flour-Packaging.png",
+      "file": "998a05f0acabb302494d7ad63eb9ddb6c4e8c842e1b415320050d373cb4a06d2.png",
+      "bytes": 2867578
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/Barnyard-Flour-Natural-Pantry-Display.png",
+      "file": "1925f9c758099f41690fba97af0c196765db8c3cb304d322303a01cf7549c180.png",
+      "bytes": 2684935
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/barnyard-millet-flour-550g-2-1x1-1.jpg",
+      "file": "60c8677fcd63eb607788212d5718c7683b36d4aa13808e7dd38face8869174c0.jpg",
+      "bytes": 100627
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/YASHA-Naturals-Ragi-Flour-Packaging.png",
+      "file": "e127ee7845d80efdaaaf4549167235f0b1d0b35b391fc0e2db8ba25d5cb50fd3.png",
+      "bytes": 2893524
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/Premium-Jowar-Aata-Pouch-Display.png",
+      "file": "8eabe4987eed7048441d8bc828dedcf50f63dc89e6b78abf13a19a32ef668009.png",
+      "bytes": 2739438
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/jowar-aata-sorghum-flour-2-1x1-1.jpg",
+      "file": "f7a89b1f278b9cd39f74cea02edf845c0f4a0594a2fa8917ddcb565564eace37.jpg",
+      "bytes": 95214
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/YASHA-Naturals-Maize-Flour-Showcase.png",
+      "file": "d536c671c2777517dc1090da1fba9b468d0b8c416d19f99769c4befa26fd7135.png",
+      "bytes": 2397861
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/Natural-Besan-Packaging-Showcase.png",
+      "file": "9c5659867d5a4b088c0a50cc26691467e74786f265e90fe1a92f1e639686d992.png",
+      "bytes": 2602206
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/besan-gram-flour-2-1x1-1.jpg",
+      "file": "12c3cd1cb5c3892373dcc2550771caa20fe0d203a9156da8f174a2fddb14df01.jpg",
+      "bytes": 101383
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/Premium-Hing-Spice-Jar-Product-Shot.png",
+      "file": "62d6cd79622ca48718cc056b467d8e5eed3acce8dfa2baad40e0e595057725ab.png",
+      "bytes": 2536908
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/Yasha-Naturals-Gunpowder-Idli-Podi.png",
+      "file": "7c675701029a402821090939a8ce90a97165933db1dd08b1985e5efd82a999ad.png",
+      "bytes": 2683894
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/Jeeravan-Spice-Pouch-with-Rajasthani-Flavors.png",
+      "file": "acea0244eb3522081076d4284548a8082b58470aae20c6e2908ddafffe4a0a54.png",
+      "bytes": 2750286
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/jeeravan-masala-100g-2-1x1-1.jpg",
+      "file": "98edb40ad15feeb201a80e2c4164c7ed9461a3724bb63bc3e826e1f71a896592.jpg",
+      "bytes": 112452
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/Pav-Bhaji-Masala-Spice-Pouch.png",
+      "file": "75b0da400c869aef45f096af6ff26348f601eb7dc2c023a0ff4d32fff074fc68.png",
+      "bytes": 2744403
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/Yasha-Naturals-Chai-Masala-Blend.png",
+      "file": "8109a53e9b224463b32f21941dc2d2bf4ff5eb9c04697f4aeda0bce9fda521a8.png",
+      "bytes": 2761925
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/chai-masala-2-1x1-1.jpg",
+      "file": "6459196285daf2604191bd7c71cfc2782912099b2f1e0b0d9d1550e5396233ea.jpg",
+      "bytes": 128100
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/chai-masala-3-1x1-1.jpg",
+      "file": "81d75e96b219457f68be1980c8d81d303362b479fd7991e1fc211ff0607dfd90.jpg",
+      "bytes": 135685
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/Yasha-Naturals-Chaat-Masala-Showcase.png",
+      "file": "e0f4a870e4800d372817e0cfa79fbcca484ffe2b1dbb2a618e305ff22d127826.png",
+      "bytes": 2826567
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/chaat-masala-2-1x1-1.jpg",
+      "file": "a6ced8d8326edbe159aaa20e30c2f8a152db43779ce5b27342854ba2ad0a1c09.jpg",
+      "bytes": 108203
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/Yasha-Naturals-Chana-Masala-Showcase.png",
+      "file": "33a69a5c3238f21b305a5d2735bd88fd08463526f70786137f86726e353e39cf.png",
+      "bytes": 2730434
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/chana-masala-2-1x1-1.jpg",
+      "file": "cb7303b972bc8427bc25a9b8aa0cb584df9180165010985e79906053bc9fc97a.jpg",
+      "bytes": 110502
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/Yasha-Naturals-Sambhar-Masala-Showcase.png",
+      "file": "c0cbbf5c861db3a775999eeb0db8cda3a8f39d07338b09bb05f33368ad7da13b.png",
+      "bytes": 2848678
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/sambhar-masala-2-1x1-1.jpg",
+      "file": "db9f904fee6db4894aa65db5901b30666d5a448d8aadafc2142b45cfcd6da95f.jpg",
+      "bytes": 106188
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/YASHA-Naturals-Garam-Masala-Pouch.png",
+      "file": "485f4f5e03cc985428354d35aa8eb5933aef9d09b1f93817da27f8dfd2ff6d85.png",
+      "bytes": 2589841
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/garam-masala-2-1x1-1.jpg",
+      "file": "0206ec478c87c3aed0852974780c17a6f9a402180e9d4aea81f61577d47c3976.jpg",
+      "bytes": 103372
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/Yasha-Naturals-Amchur-Powder-Display.png",
+      "file": "25ab0d23731e4e7db13f0b0e01519fe04c7ac1abb0dd33b2f99211ebf0e5ad2c.png",
+      "bytes": 2457822
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/amchur-powder-dry-mango-2-1x1-1.jpg",
+      "file": "e14c5d54d9a1adbd46a27a124ece6123854b334bbdc5cae795d62d6e557abcec.jpg",
+      "bytes": 100058
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/YASHA-Naturals-Dhaniya-Powder-Packaging.png",
+      "file": "2a26379f481276341593299d3e22e102d54ce17ba57c8b0083220e06ea6e1cab.png",
+      "bytes": 2543588
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/dhaniya-powder-coriander-2-1x1-1.jpg",
+      "file": "8a9d48ccd2575b02a80ea27f12e5b90c2a16c0a0f5406e1f3becc9661a007d19.jpg",
+      "bytes": 123484
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/Teekhi-Mirch-Natural-Spice-Pouch.png",
+      "file": "1b10a2a875b0e8b618d27cd60a28d421bc4f8687a6859c0f8ebd7a2779c915e1.png",
+      "bytes": 2459791
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/YASHA-Naturals-Haldi-Powder-Packaging.png",
+      "file": "52e97ca9e024060350192bef1cffcce840bab2b4d82d781a286dd0b0d991a072.png",
+      "bytes": 2550474
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/haldi-powder-turmeric-2-1x1-1.jpg",
+      "file": "6b8cdc0821008d4ecf46d7b05477d95220ba5a46cb8bdab139375b547eaa9ccd.jpg",
+      "bytes": 102197
+    },
+    {
+      "source": "https://yashanaturals.com/wp-content/uploads/2026/12/haldi-powder-turmeric-3-1x1-1.jpg",
+      "file": "39ff1d5eb41ec69fc4f0c69d1e0d3760434298dfcc77fed22b62a98d08b3fc37.jpg",
+      "bytes": 98884
+    }
+  ]
+}

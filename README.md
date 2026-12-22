@@ -124,3 +124,11 @@ For a live guest-only development QA run: `cd server`, `node scripts/verifyCheck
 ## Phase 6 Cash on Delivery
 
 See [ORDER_API.md](ORDER_API.md) for replica-set setup, indexes, manual tests, secure guest access, COD configuration and inventory invariants. The frontend confirmation route is `/orders/:orderNumber`. Database tests and Chrome E2E run against an isolated local replica set.
+
+## Live Yasha Naturals catalog
+
+From `server`, use `npm run catalog:extract -- yasha-catalog.json` to refresh the public WooCommerce snapshot and original photos. The extractor checks robots rules, follows pagination, cross-checks product and variant IDs, and stores photos by content hash under `storefront-react/public/images/yasha-catalog`. The snapshot records missing photos and failed downloads. The import validates the manifest without opening MongoDB when run as `npm run catalog:import -- yasha-catalog.json`.
+
+On a confirmed development replica set, add `--apply --archive-samples` to archive repository-seeded samples and publish the source catalog. The import writes an Extended JSON backup of affected products and variants before writing, prints its path, and preserves record IDs and inventory history for archived samples. An unrelated slug conflict stops the import. Repeating the import updates source fields and preserves local inventory and reservation counts. Deploy the corresponding photo files with the storefront build.
+
+WooCommerce public availability is retained as source metadata. New imported variants start with zero local units until actual inventory is recorded. Missing photos use a text state. Ingredients and nutrition are presented from the available source descriptions without inferred values.

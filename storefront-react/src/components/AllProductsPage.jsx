@@ -66,11 +66,17 @@ export function ProductCard({
           </span>
         </button>
 
-        <img
-          src={product.image}
-          alt={product.name}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+        {product.image ? (
+          <img
+            src={product.image}
+            alt={product.galleryImages?.[0]?.alt || product.name}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <span className="grid h-full place-items-center px-3 text-center text-sm text-[#715849]">Product photo unavailable</span>
+        )}
       </div>
 
       {/* Card body */}

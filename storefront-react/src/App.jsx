@@ -110,11 +110,14 @@ export default function App() {
   }, [verifyEmail]);
 
 
+  const featuredProducts = products.filter(product => product.isFeatured);
+  const homeProducts = featuredProducts.length ? featuredProducts : products.filter(product => product.image).slice(0, 8);
+
   const totalCartCount = cart.reduce((n,i)=>n+i.qty,0);
   const cartSubtotal = cart.reduce((n,i)=>n+i.subtotalPaise,0)/100;
   const addToCart = product => {
     if(!product.variantId && product.variants?.length > 1){handleSelectProduct(product);return;}
-    shopping.add(product);
+    return shopping.add(product);
   };
   const updateQuantity = shopping.quantity;
 
@@ -200,7 +203,6 @@ export default function App() {
       {['home','wishlist'].includes(currentView) && catalogLoading && <p role="status" className="text-center p-4">Loading products...</p>}
       {['home','wishlist'].includes(currentView) && catalogError && <p role="alert" className="text-center p-4">{catalogError} <button onClick={() => window.location.reload()}>Retry</button></p>}
       {['home','wishlist'].includes(currentView) && !catalogLoading && !catalogError && !products.length && <p className="text-center p-4">No products are currently available.</p>}
-      {currentView === 'home' && <nav aria-label="Shop categories" className="flex flex-wrap justify-center gap-5 p-4">{[...new Set(products.map(p=>p.category))].map(category => <a key={category} href={`/category/${category.toLowerCase().replaceAll(' ','-')}`} onClick={e=>{e.preventDefault();navigate(e.currentTarget.pathname);}}>{category}</a>)}</nav>}
       {shopping.error && <p role="alert" className="p-4 text-center">{shopping.error} <button onClick={shopping.retry}>Retry shopping</button></p>}
       {shopping.notice && <p role="status" className="p-3 text-center">{shopping.notice}</p>}
       {shopping.loading && <p role="status" className="text-center">Loading shopping data...</p>}
@@ -678,11 +680,11 @@ export default function App() {
                     }}
                     className="flex items-center gap-4 p-3 rounded-xl hover:bg-surface-cream-subtle transition-colors cursor-pointer group"
                   >
-                    <img
+                    {p.image && <img
                       src={p.image}
-                      alt={p.name}
-                      className="w-14 h-14 rounded-lg object-cover border border-border-warm"
-                    />
+                      alt=""
+                      className="h-14 w-14 shrink-0 rounded-lg border border-border-warm object-cover"
+                    />}
                     <div className="flex-1">
                       <div className="text-[14px] font-semibold text-cocoa-ink group-hover:text-terracotta-accent">
                         {p.name}
@@ -1457,7 +1459,7 @@ export default function App() {
         <div className="max-w-[1320px] mx-auto px-margin space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2 scroll-reveal is-revealed">
             <h2 className="font-headline-xl text-headline-xl text-cocoa-ink font-normal">
-              OUR BEST SELLERS
+              {featuredProducts.length ? 'OUR BEST SELLERS' : 'SHOP THE PANTRY'}
             </h2>
             <p className="font-body-md text-cocoa-ink/75">
               <span style={{ color: 'rgba(93, 67, 54, 0.75)' }}>
@@ -1468,7 +1470,7 @@ export default function App() {
 
           {/* 4-Column Product Grid with Picture Hover Enhancements & Staggered Reveal */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {products.filter(p => p.isFeatured).map((product, idx) => (
+            {homeProducts.map((product, idx) => (
               <div
                 key={product.id}
                 id={`product-${product.id}`}
@@ -1478,13 +1480,15 @@ export default function App() {
               >
                 <div>
                   <div className="relative overflow-hidden rounded-lg aspect-[4/5] bg-blush-peach/30 border border-border-warm mb-4">
-                    <span className={`absolute top-3 left-3 ${product.badgeColor} text-cocoa-ink font-label-sm px-2.5 py-1 rounded-lg border border-border-warm z-10 transition-transform duration-300 group-hover:scale-105`}>
+                    {product.badge && <span className={`absolute top-3 left-3 ${product.badgeColor} text-cocoa-ink font-label-sm px-2.5 py-1 rounded-lg border border-border-warm z-10 transition-transform duration-300 group-hover:scale-105`}>
                       {product.badge}
-                    </span>
+                    </span>}
                     <img
                       alt={product.name}
                       className="w-full h-full object-cover interactive-img"
                       src={product.image}
+                      loading="lazy"
+                      decoding="async"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-cocoa-ink/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                     {/* Heart wishlist button */}
@@ -1505,7 +1509,7 @@ export default function App() {
                         favorite
                       </span>
                     </button>
-                    <div
+                    {product.variants?.some(variant => variant.inStock) && <div
                       onClick={(e) => {
                         e.stopPropagation();
                         addToCart(product);
@@ -1516,7 +1520,7 @@ export default function App() {
                         add_shopping_cart
                       </span>
                       <span>Quick Add</span>
-                    </div>
+                    </div>}
                   </div>
                   <h3 className="font-headline-sm text-headline-sm text-cocoa-ink font-medium group-hover:text-terracotta-accent transition-colors">
                     {product.name}
@@ -1528,14 +1532,15 @@ export default function App() {
                 <div className="mt-6 pt-4 border-t border-border-warm flex items-center justify-between">
                   <span className="font-headline-sm text-[20px] text-cocoa-ink">₹{product.price}</span>
                   <button
+                    disabled={!product.variants?.some(variant => variant.inStock)}
                     onClick={(e) => {
                       e.stopPropagation();
                       addToCart(product);
                     }}
-                    className="bg-terracotta-accent text-canvas-cream font-label-md px-4 py-2 rounded-lg hover:bg-secondary transition-all duration-200 flex items-center gap-1 hover:shadow-sm active:scale-95"
+                    className="bg-terracotta-accent text-canvas-cream font-label-md px-4 py-2 rounded-lg hover:bg-secondary transition-all duration-200 flex items-center gap-1 hover:shadow-sm active:scale-95 disabled:opacity-60"
                   >
                     <span className="material-symbols-outlined text-[16px]">add</span>
-                    <span>Add to Cart</span>
+                    <span>{product.variants?.some(variant => variant.inStock) ? 'Add to Cart' : 'Out of stock'}</span>
                   </button>
                 </div>
               </div>

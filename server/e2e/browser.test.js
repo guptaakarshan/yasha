@@ -41,6 +41,14 @@ test('seeded storefront, isolated shopping, address management and COD placement
     const { default: Variant } = await import('../src/models/Variant.js');
     const {seedDevelopmentCatalog}=await import('../src/services/developmentSeed.js');
     await seedDevelopmentCatalog({stock:20});
+    await Product.updateOne({id:'garam-masala'},{$set:{galleryImages:[
+      {src:'/images/flours/jowar-flour.jpg',alt:'Test front photo',label:'Front'},
+      {src:'/e2e-missing-photo.png',alt:'Test broken photo',label:'Back'},
+    ]}});
+    await Variant.updateMany({variantId:{$in:['seed-garam-masala-v2','seed-garam-masala-v3']}},{$set:{images:[]}});
+    await Variant.updateOne({variantId:'seed-garam-masala-v1'},{$set:{images:[
+      {src:'/images/flours/channa-flour.jpg',alt:'Test jar photo'},
+    ]}});
     const {default:StoreSettings}=await import('../src/models/StoreSettings.js');
     const {developmentCheckoutRules}=await import('../src/seeds/checkoutDevelopmentRules.js');
     await StoreSettings.create({environment:'development',source:'development-example',rules:developmentCheckoutRules,approvedForProduction:false});
@@ -105,6 +113,15 @@ test('seeded storefront, isolated shopping, address management and COD placement
       const direct = await fetch('/products/browser-catalog'); if(!direct.ok) throw new Error('Direct product URL failed');
       navigate('/products/garam-masala');
       await waitFor(()=>document.querySelector('h1')?.textContent.includes('Homemade Garam Masala'));
+      const gallery=()=>document.querySelector('[aria-label="Product gallery"]');
+      await waitFor(()=>gallery()?.querySelector('[aria-label="Next photo"]'));
+      gallery().querySelector('[aria-label="Next photo"]').click();
+      await waitFor(()=>gallery().textContent.includes('Photo unavailable'));
+      gallery().querySelector('[aria-label="Previous photo"]').click();
+      await waitFor(()=>gallery().querySelector('img')?.naturalWidth>0);
+      gallery().querySelector('[aria-label="Enlarge product photo"]').click();
+      await waitFor(()=>gallery().querySelector('dialog').open);
+      [...gallery().querySelectorAll('dialog button')].find(button=>button.textContent==='Close photo').click();
       const choose=label=>[...document.querySelectorAll('button')].find(b=>b.textContent.includes(label));
       const addPackage=async (label,price)=>{
         choose(label).click();
@@ -113,6 +130,8 @@ test('seeded storefront, isolated shopping, address management and COD placement
         add().click();
       };
       await addPackage('100g Glass Jar','204.00');
+      await waitFor(()=>gallery().querySelector('img')?.alt==='Test jar photo');
+      if(gallery().querySelector('[aria-label="Next photo"]'))throw new Error('A single variant image must not show gallery navigation');
       await waitFor(()=>JSON.parse(localStorage.getItem('yasha_guest_shopping_v1')||'{}').items?.some(i=>i.variantId==='seed-garam-masala-v1'));
       await addPackage('500g Refill','528.00');
       await waitFor(()=>JSON.parse(localStorage.getItem('yasha_guest_shopping_v1')||'{}').items?.some(i=>i.variantId==='seed-garam-masala-v3'));
@@ -320,6 +339,23 @@ test('seeded storefront, isolated shopping, address management and COD placement
       const size=view;
       assert.ok(size.confirmed&&size.scrollWidth<=size.viewport+1,'Order confirmation fits viewport '+width+' '+JSON.stringify(size));
     }
+    await navigate(origin + '/products/browser-catalog');
+    await waitFor('product gallery',()=>evaluate('product gallery',`!!document.querySelector('[aria-label="Product gallery"]')`));
+    for (const width of [360, 768, 1440]) {
+      await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===360});
+      const layout = await evaluate('Product layout', `new Promise(resolve => requestAnimationFrame(() => resolve({
+        gallery: !!document.querySelector('[aria-label="Product gallery"]'),
+        overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth
+      })))`);
+      assert.deepEqual(layout,{gallery:true,overflow:false},'Product layout at width '+width);
+    }
+    assert.equal(await evaluate('Buy Now', `(async()=>{
+      const wait=async check=>{for(let i=0;i<100;i++){if(check())return;await new Promise(r=>setTimeout(r,100));}throw new Error('Buy Now not ready at '+location.pathname);};
+      await wait(()=>!document.body.textContent.includes('Loading shopping data'));
+      [...document.querySelectorAll('button')].find(button=>button.textContent==='Buy Now').click();
+      await wait(()=>location.pathname==='/checkout'&&document.body.textContent.includes('Browser Catalog Flour'));
+      return true;
+    })()`),true);
   } finally {
     cdp?.close();
     chrome?.child.kill();

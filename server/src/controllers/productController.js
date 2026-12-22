@@ -56,7 +56,7 @@ export const getCategoryStats = handle(async (req, res) => {
  res.json({ success: true, data: Object.fromEntries([['All Products', rows.reduce((n,r) => n+r.count,0)], ...rows.map(r => [r._id,r.count])]) });
 });
 async function publishCheck(product) {
- if (product.status === 'published' && (!product.image || product.image === '/favicon.svg')) fail(409, 'Publishing requires a real product image');
+ if (product.status === 'published' && ((!product.image && !product.sourceUrl) || product.image === '/favicon.svg')) fail(409, 'Publishing requires a real product image');
  if (product.status === 'published' && !await Variant.exists({ product: product._id, ...sellable })) fail(409, 'Publishing requires an active priced SKU');
 }
 export const createProduct = handle(async (req, res) => {

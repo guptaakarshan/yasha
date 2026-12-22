@@ -632,3 +632,18 @@ Reviewed GitHub Actions run 49143568938 for commit `8da548e7ca51b75e4ee8c871ed3b
 Verified on Windows with Node 22.15.0, Chrome 157.0.8103.51 and a disposable MongoDB 8 replica set. The complete backend suite passed 53 tests and syntax checks. The frontend passed 17 tests, lint with warnings denied, and the production build. The final Chrome regression passed three consecutive runs. A separate Chrome probe held the replacement response to confirm readiness stayed pending, then verified that a missing context produced a labeled protocol error and a thrown script produced a labeled JavaScript error.
 
 The isolated runs reproduced no cart or wishlist application defect. Application code and the development database were untouched. The updated workflow still needs verification on GitHub's Ubuntu runner when these changes are published. No commit, push or Phase 7 work was performed.
+
+## Public catalog import audit
+
+The importer now rejects fields outside the source catalog schema and refuses a snapshot that omits a published imported product or an active imported variant. A source-reported outage or backorder disables ordering for the affected SKU without overwriting local stock or reservations. The extractor reports a mismatched existing image and uses a unique temporary manifest file so simultaneous extractions do not write the same temporary path.
+
+Manual verification
+
+1. Run `npm run catalog:import -- yasha-catalog.json` from `server`. Expect 50 products, 77 variants, 42 images and 27 products without photos. This validates the snapshot and image checksums without a database connection.
+2. Open `http://localhost:5173/products`. Filter or search by category. Open `/products/garam-masala` and check the 50 g and 100 g prices of INR 85 and INR 170. Open `/products/quinoa-chikki-150g` and check the text-only photo state.
+3. On a disposable replica set, apply the import twice. Expect zero new products and variants on the second run. Record test inventory for an imported SKU, reapply the import, and confirm the original stock remains and cart validation returns its catalog price. Use missing-product and unexpected-field fixtures to confirm the importer fails before mutation.
+4. Click a product heart, reopen the wishlist, and verify the product link opens its own record. Confirm live imported items with zero local quantity cannot be purchased.
+
+The target site exposes its public WooCommerce Store API. The extractor uses product-page HTML for missing gallery discovery. The importer has no API-wide HTML crawler. The live Store API made that fallback unnecessary for this source. Structured nutrition and ingredient fields remain incomplete when the source only supplies prose. No new development database writes or next-phase work were performed in this audit.
+
+Verification passed for 53 backend tests, 17 frontend tests, frontend lint, the production build and the isolated Chrome end-to-end regression. A fresh extraction matched the checked-in catalog snapshot and the development API matched all 50 products and 77 variant prices and weights. All 42 image files decoded. The isolated import checks verified repeatability, retained local quantity, INR 85 cart pricing for Garam Masala 50 g, and rejection of unexpected fields and omitted active records. Twenty-seven products lack a public source photo. Live ordering of imported SKUs requires confirmed local stock.

@@ -55,6 +55,8 @@ const productSchema = new mongoose.Schema(
     verifiedInformation: { type: [String], default: [] },
     catalogVersion: { type: Number },
     seedSource: { type: String },
+    sourceUrl: String,
+    sourceCategories: [{ _id: false, id: Number, name: String, slug: String, parent: Number }],
     seedComplete: { type: Boolean },
     name: {
       type: String,
@@ -118,7 +120,7 @@ const productSchema = new mongoose.Schema(
     },
     image: {
       type: String,
-      required: function () { return this.status === 'published'; },
+      required: function () { return this.status === 'published' && !this.sourceUrl; },
       trim: true,
     },
     galleryImages: [galleryImageSchema],

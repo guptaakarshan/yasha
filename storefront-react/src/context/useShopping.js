@@ -107,6 +107,7 @@ export function useShopping(){
    }
    apply(next);
    if(next.message)setNotice(next.message);
+   return next;
   }
   queue.current=queue.current.catch(()=>{}).then(()=>expected==='guest'?withGuestShoppingLock(run,signal):run())
    .catch(e=>{if(valid()&&e.name!=='AbortError')setError(e.message);})
@@ -119,14 +120,20 @@ export function useShopping(){
   const message=[priceChanged?'Prices updated to current catalog prices':'',...data.notices.map(n=>n.message)].filter(Boolean).join('. ')||'Cart updated';
   return {...previous,...data,message};
  },[owner,request]);
- const add=product=>transact('cart',async previous=>{
+ const add=async product=>{
+  let requestedQuantity;
+  const result=await transact('cart', async previous=>{
   if(!product.variantId && product.variants?.length!==1)throw new Error('Choose a package on the product page before adding it.');
   const variantId=product.variantId||product.variants?.[0]?.variantId;const productId=product.productId||product.id;
   if(!variantId)throw new Error('Select an available variant');
   const items=compact(previous.items);const match=items.find(i=>i.productId===productId&&i.variantId===variantId);
   if(match)match.qty+=product.qty||1;else items.push({productId,variantId,qty:product.qty||1});
+  requestedQuantity=items.find(line=>line.productId===productId&&line.variantId===variantId);
   return saveCart(previous,items);
- });
+  });
+  return Boolean(result?.items.some(line=>line.productId===requestedQuantity.productId&&
+   line.variantId===requestedQuantity.variantId&&line.qty>=requestedQuantity.qty));
+ };
  const quantity=(id,delta)=>transact('cart',previous=>saveCart(previous,quantityItems(previous.items,id,delta)));
  const clear=()=>transact('cart',previous=>saveCart(previous,[]));
  const remove=id=>transact('cart',previous=>saveCart(previous,compact(previous.items.filter(i=>i.id!==id))));

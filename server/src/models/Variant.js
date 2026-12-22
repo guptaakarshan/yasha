@@ -11,6 +11,8 @@ const variantSchema = new mongoose.Schema({
   mrpPaise: { ...integer(1), required: true },
   currency: { type: String, enum: ['INR'], default: 'INR' },
   weightGrams: { type: Number, required: true, min: 0.001 },
+  sourceInStock: Boolean,
+  sourceBackorder: Boolean,
   available: { type: Boolean, default: false },
   archived: { type: Boolean, default: false },
   images: [{ src: String, alt: String }],

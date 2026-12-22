@@ -7,6 +7,8 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
+    "catalog:extract": "node scripts/extractYashaCatalog.js",
+    "catalog:import": "node scripts/importYashaCatalog.js",
     "seed": "node src/seeds/seedProducts.js",
     "create-admin": "node scripts/createAdmin.js",
     "test": "node scripts/test.js tests/*.test.js",
